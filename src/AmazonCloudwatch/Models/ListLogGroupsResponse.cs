@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AmazonCloudwatch.Core.Extensions;
+using AmazonCloudwatch.Core.Models;
+
+namespace AmazonCloudwatch.Models;
+
+public record ListLogGroupsResponse
+{
+    /// <summary>
+    /// An array of structures, where each structure contains the information about one log group.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("logGroups")]
+    public IReadOnlyList<LogGroupSummary>? LogGroups { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("nextToken")]
+    public string? NextToken { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ListLogGroupsResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return LogGroups.ValueEquals(other.LogGroups)
+            && NextToken.ValueEquals(other.NextToken)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(LogGroups);
+        hash.AddValue(NextToken);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}
