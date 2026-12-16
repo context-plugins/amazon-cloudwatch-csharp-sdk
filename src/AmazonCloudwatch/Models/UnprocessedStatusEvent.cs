@@ -20,8 +20,9 @@ public record UnprocessedStatusEvent
     /// <summary>
     /// The telemetry signal type for the unprocessed status event.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("SignalType")]
-    public string SignalType { get; } = "SNAPSHOT";
+    public string SignalType { get; private init; } = "SNAPSHOT";
 
     /// <summary>
     /// The stable hash of the instrumentation location for the unprocessed event.

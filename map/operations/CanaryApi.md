@@ -12,6 +12,7 @@ Accessor: `client.CanaryApi` · Source: `src/AmazonCloudwatch/Api/CanaryApi.cs` 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateCanary(CreateCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateCanaryResponse`
+- **Result**: `Task<ApiResult<CreateCanaryResponse, CreateCanaryError>> CreateCanaryAsResult(CreateCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCanaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetRequestEntityTooLargeException([NotNullWhen(true)] out RequestEntityTooLargeException? value)` [413] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.CanaryApi` · Source: `src/AmazonCloudwatch/Api/CanaryApi.cs` 
   - required: `Name`
 - **Query params (wire ← C#)**: `deleteLambda` ← `DeleteLambda`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteCanaryError>> DeleteCanaryAsResult(DeleteCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCanaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsResourceNotFoundException([NotNullWhen(true)] out SyntheticsResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.CanaryApi` · Source: `src/AmazonCloudwatch/Api/CanaryApi.cs` 
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeCanaries(DescribeCanariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeCanariesResponse`
+- **Result**: `Task<ApiResult<DescribeCanariesResponse, DescribeCanariesError>> DescribeCanariesAsResult(DescribeCanariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCanariesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.CanaryApi` · Source: `src/AmazonCloudwatch/Api/CanaryApi.cs` 
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeCanariesLastRun(DescribeCanariesLastRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeCanariesLastRunResponse`
+- **Result**: `Task<ApiResult<DescribeCanariesLastRunResponse, DescribeCanariesLastRunError>> DescribeCanariesLastRunAsResult(DescribeCanariesLastRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCanariesLastRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -89,6 +93,7 @@ Accessor: `client.CanaryApi` · Source: `src/AmazonCloudwatch/Api/CanaryApi.cs` 
   - required: `Name`
 - **Query params (wire ← C#)**: `dryRunId` ← `DryRunId`
 - **Returns**: `GetCanaryResponse`
+- **Result**: `Task<ApiResult<GetCanaryResponse, GetCanaryError>> GetCanaryAsResult(GetCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCanaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +112,7 @@ Accessor: `client.CanaryApi` · Source: `src/AmazonCloudwatch/Api/CanaryApi.cs` 
 - **Signature**: `UpdateCanary(UpdateCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateCanaryError>> UpdateCanaryAsResult(UpdateCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCanaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsAccessDeniedException([NotNullWhen(true)] out SyntheticsAccessDeniedException? value)` [403] · `TryGetSyntheticsResourceNotFoundException([NotNullWhen(true)] out SyntheticsResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRequestEntityTooLargeException([NotNullWhen(true)] out RequestEntityTooLargeException? value)` [413] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

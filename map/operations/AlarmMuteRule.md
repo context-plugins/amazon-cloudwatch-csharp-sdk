@@ -13,6 +13,7 @@ Accessor: `client.AlarmMuteRule` · Source: `src/AmazonCloudwatch/Api/AlarmMuteR
 - **Signature**: `DeleteAlarmMuteRule(DeleteAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DeleteAlarmMuteRuleAsResult(DeleteAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -27,6 +28,7 @@ Accessor: `client.AlarmMuteRule` · Source: `src/AmazonCloudwatch/Api/AlarmMuteR
 - **Signature**: `GetAlarmMuteRule(GetAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetAlarmMuteRuleError>> GetAlarmMuteRuleAsResult(GetAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAlarmMuteRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.AlarmMuteRule` · Source: `src/AmazonCloudwatch/Api/AlarmMuteR
 - **Signature**: `ListAlarmMuteRules(ListAlarmMuteRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListAlarmMuteRulesError>> ListAlarmMuteRulesAsResult(ListAlarmMuteRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAlarmMuteRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +62,7 @@ Accessor: `client.AlarmMuteRule` · Source: `src/AmazonCloudwatch/Api/AlarmMuteR
 - **Signature**: `PutAlarmMuteRule(PutAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutAlarmMuteRuleError>> PutAlarmMuteRuleAsResult(PutAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAlarmMuteRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.SourceApi` · Source: `src/AmazonCloudwatch/Api/SourceApi.cs` 
 - **Signature**: `AssociateSourceToS3TableIntegration(AssociateSourceToS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AssociateSourceToS3TableIntegrationError>> AssociateSourceToS3TableIntegrationAsResult(AssociateSourceToS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateSourceToS3TableIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.SourceApi` · Source: `src/AmazonCloudwatch/Api/SourceApi.cs` 
 - **Signature**: `DisassociateSourceFromS3TableIntegration(DisassociateSourceFromS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DisassociateSourceFromS3TableIntegrationError>> DisassociateSourceFromS3TableIntegrationAsResult(DisassociateSourceFromS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateSourceFromS3TableIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.SourceApi` · Source: `src/AmazonCloudwatch/Api/SourceApi.cs` 
 - **Signature**: `ListSourcesForS3TableIntegration(ListSourcesForS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListSourcesForS3TableIntegrationError>> ListSourcesForS3TableIntegrationAsResult(ListSourcesForS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSourcesForS3TableIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

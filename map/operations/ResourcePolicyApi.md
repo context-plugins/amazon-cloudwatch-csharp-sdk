@@ -12,6 +12,7 @@ Accessor: `client.ResourcePolicyApi` · Source: `src/AmazonCloudwatch/Api/Resour
 - **Signature**: `DeleteResourcePolicy2(DeleteResourcePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteResourcePolicy2Error>> DeleteResourcePolicy2AsResult(DeleteResourcePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteResourcePolicy2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ResourcePolicyApi` · Source: `src/AmazonCloudwatch/Api/Resour
 - **Signature**: `DescribeResourcePolicies(DescribeResourcePoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeResourcePoliciesError>> DescribeResourcePoliciesAsResult(DescribeResourcePoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeResourcePoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ResourcePolicyApi` · Source: `src/AmazonCloudwatch/Api/Resour
 - **Signature**: `PutResourcePolicy2(PutResourcePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutResourcePolicy2Error>> PutResourcePolicy2AsResult(PutResourcePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutResourcePolicy2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Query` · Source: `src/AmazonCloudwatch/Api/Query.cs` · 5 ope
 - **Signature**: `DescribeQueries(DescribeQueriesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeQueriesError>> DescribeQueriesAsResult(DescribeQueriesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeQueriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Query` · Source: `src/AmazonCloudwatch/Api/Query.cs` · 5 ope
 - **Signature**: `StartQuery2(StartQuery2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartQuery2Error>> StartQuery2AsResult(StartQuery2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartQuery2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Query` · Source: `src/AmazonCloudwatch/Api/Query.cs` · 5 ope
 - **Signature**: `StartQueryAmazonCloudWatchQueryApi(StartQueryAmazonCloudWatchQueryApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MonitorName`
 - **Returns**: `StartQueryOutput`
+- **Result**: `Task<ApiResult<StartQueryOutput, StartQueryAmazonCloudWatchQueryApiError>> StartQueryAmazonCloudWatchQueryApiAsResult(StartQueryAmazonCloudWatchQueryApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartQueryAmazonCloudWatchQueryApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternetmonitorThrottlingException([NotNullWhen(true)] out InternetmonitorThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Query` · Source: `src/AmazonCloudwatch/Api/Query.cs` · 5 ope
 - **Signature**: `StopQuery2(StopQuery2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StopQuery2Error>> StopQuery2AsResult(StopQuery2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopQuery2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Query` · Source: `src/AmazonCloudwatch/Api/Query.cs` · 5 ope
 - **Signature**: `StopQueryAmazonCloudWatchQueryApi(StopQueryAmazonCloudWatchQueryApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MonitorName`, `QueryId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopQueryAmazonCloudWatchQueryApiError>> StopQueryAmazonCloudWatchQueryApiAsResult(StopQueryAmazonCloudWatchQueryApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopQueryAmazonCloudWatchQueryApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternetmonitorThrottlingException([NotNullWhen(true)] out InternetmonitorThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

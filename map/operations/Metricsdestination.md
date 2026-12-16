@@ -14,6 +14,7 @@ Accessor: `client.Metricsdestination` · Source: `src/AmazonCloudwatch/Api/Metri
   - required: `AppMonitorName`, `Destination`
 - **Query params (wire ← C#)**: `destination` ← `Destination`, `destinationArn` ← `DestinationArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteRumMetricsDestinationError>> DeleteRumMetricsDestinationAsResult(DeleteRumMetricsDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRumMetricsDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRumValidationException([NotNullWhen(true)] out RumValidationException? value)` [400] · `TryGetRumAccessDeniedException([NotNullWhen(true)] out RumAccessDeniedException? value)` [403] · `TryGetRumResourceNotFoundException([NotNullWhen(true)] out RumResourceNotFoundException? value)` [404] · `TryGetRumConflictException([NotNullWhen(true)] out RumConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetRumInternalServerException([NotNullWhen(true)] out RumInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,6 +37,7 @@ Accessor: `client.Metricsdestination` · Source: `src/AmazonCloudwatch/Api/Metri
   - required: `AppMonitorName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListRumMetricsDestinationsResponse`
+- **Result**: `Task<ApiResult<ListRumMetricsDestinationsResponse, ListRumMetricsDestinationsError>> ListRumMetricsDestinationsAsResult(ListRumMetricsDestinationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRumMetricsDestinationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRumValidationException([NotNullWhen(true)] out RumValidationException? value)` [400] · `TryGetRumAccessDeniedException([NotNullWhen(true)] out RumAccessDeniedException? value)` [403] · `TryGetRumResourceNotFoundException([NotNullWhen(true)] out RumResourceNotFoundException? value)` [404] · `TryGetRumInternalServerException([NotNullWhen(true)] out RumInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +58,7 @@ Accessor: `client.Metricsdestination` · Source: `src/AmazonCloudwatch/Api/Metri
 - **Signature**: `PutRumMetricsDestination(PutRumMetricsDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppMonitorName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, PutRumMetricsDestinationError>> PutRumMetricsDestinationAsResult(PutRumMetricsDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutRumMetricsDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetRumValidationException([NotNullWhen(true)] out RumValidationException? value)` [400] · `TryGetRumAccessDeniedException([NotNullWhen(true)] out RumAccessDeniedException? value)` [403] · `TryGetRumResourceNotFoundException([NotNullWhen(true)] out RumResourceNotFoundException? value)` [404] · `TryGetRumConflictException([NotNullWhen(true)] out RumConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetRumInternalServerException([NotNullWhen(true)] out RumInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

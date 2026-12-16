@@ -13,6 +13,7 @@ Accessor: `client.AnomalyDetectorApi` · Source: `src/AmazonCloudwatch/Api/Anoma
 - **Signature**: `DeleteAnomalyDetector(DeleteAnomalyDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAnomalyDetectorError>> DeleteAnomalyDetectorAsResult(DeleteAnomalyDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAnomalyDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.AnomalyDetectorApi` · Source: `src/AmazonCloudwatch/Api/Anoma
 - **Signature**: `DescribeAnomalyDetectors(DescribeAnomalyDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAnomalyDetectorsError>> DescribeAnomalyDetectorsAsResult(DescribeAnomalyDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAnomalyDetectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.AnomalyDetectorApi` · Source: `src/AmazonCloudwatch/Api/Anoma
 - **Signature**: `PutAnomalyDetector(PutAnomalyDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutAnomalyDetectorError>> PutAnomalyDetectorAsResult(PutAnomalyDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAnomalyDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

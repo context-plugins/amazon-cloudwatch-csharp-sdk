@@ -12,6 +12,7 @@ Accessor: `client.DataProtectionPolicy` · Source: `src/AmazonCloudwatch/Api/Dat
 - **Signature**: `DeleteDataProtectionPolicy(DeleteDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDataProtectionPolicyError>> DeleteDataProtectionPolicyAsResult(DeleteDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDataProtectionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DataProtectionPolicy` · Source: `src/AmazonCloudwatch/Api/Dat
 - **Signature**: `GetDataProtectionPolicy(GetDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDataProtectionPolicyError>> GetDataProtectionPolicyAsResult(GetDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataProtectionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DataProtectionPolicy` · Source: `src/AmazonCloudwatch/Api/Dat
 - **Signature**: `PutDataProtectionPolicy(PutDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutDataProtectionPolicyError>> PutDataProtectionPolicyAsResult(PutDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDataProtectionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

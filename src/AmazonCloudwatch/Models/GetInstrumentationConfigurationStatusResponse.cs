@@ -32,8 +32,9 @@ public record GetInstrumentationConfigurationStatusResponse
     /// <summary>
     /// The telemetry signal type echoed from the request.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("SignalType")]
-    public string SignalType { get; } = "SNAPSHOT";
+    public string SignalType { get; private init; } = "SNAPSHOT";
 
     /// <summary>
     /// Exactly one member is set.

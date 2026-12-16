@@ -12,6 +12,7 @@ Accessor: `client.LogAnomalyDetector` · Source: `src/AmazonCloudwatch/Api/LogAn
 - **Signature**: `CreateLogAnomalyDetector(CreateLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateLogAnomalyDetectorError>> CreateLogAnomalyDetectorAsResult(CreateLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLogAnomalyDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.LogAnomalyDetector` · Source: `src/AmazonCloudwatch/Api/LogAn
 - **Signature**: `DeleteLogAnomalyDetector(DeleteLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteLogAnomalyDetectorError>> DeleteLogAnomalyDetectorAsResult(DeleteLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLogAnomalyDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.LogAnomalyDetector` · Source: `src/AmazonCloudwatch/Api/LogAn
 - **Signature**: `GetLogAnomalyDetector(GetLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetLogAnomalyDetectorError>> GetLogAnomalyDetectorAsResult(GetLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLogAnomalyDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.LogAnomalyDetector` · Source: `src/AmazonCloudwatch/Api/LogAn
 - **Signature**: `ListLogAnomalyDetectors(ListLogAnomalyDetectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListLogAnomalyDetectorsError>> ListLogAnomalyDetectorsAsResult(ListLogAnomalyDetectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLogAnomalyDetectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.LogAnomalyDetector` · Source: `src/AmazonCloudwatch/Api/LogAn
 - **Signature**: `UpdateLogAnomalyDetector(UpdateLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateLogAnomalyDetectorError>> UpdateLogAnomalyDetectorAsResult(UpdateLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLogAnomalyDetectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

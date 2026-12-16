@@ -29,8 +29,9 @@ public record PutIntegrationRequest
     /// <summary>
     /// The type of integration. Currently, the only supported type is OPENSEARCH.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("integrationType")]
-    public string IntegrationType { get; } = "OPENSEARCH";
+    public string IntegrationType { get; private init; } = "OPENSEARCH";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

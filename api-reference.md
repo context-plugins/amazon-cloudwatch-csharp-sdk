@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<DeleteAccountPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountPolicyApi.DeleteAccountPolicyAsResult(new DeleteAccountPolicyOperationRequest
+{
+    XAmzTarget = XAmzTarget.Logs20140328DeleteAccountPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<DeleteAccountPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteAccountPolicyError](src/AmazonCloudwatch/Errors/DeleteAccountPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccountPolicyError&gt;&gt; DeleteAccountPolicyAsResult(DeleteAccountPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DescribeAccountPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountPolicyApi.DescribeAccountPoliciesAsResult(new DescribeAccountPoliciesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeAccountPolicies.Logs20140328DescribeAccountPolicies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DescribeAccountPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeAccountPoliciesError](src/AmazonCloudwatch/Errors/DescribeAccountPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAccountPoliciesError&gt;&gt; DescribeAccountPoliciesAsResult(DescribeAccountPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<PutAccountPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountPolicyApi.PutAccountPolicyAsResult(new PutAccountPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutAccountPolicy.Logs20140328PutAccountPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<PutAccountPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutAccountPolicyError](src/AmazonCloudwatch/Errors/PutAccountPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAccountPolicyError&gt;&gt; PutAccountPolicyAsResult(PutAccountPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -256,6 +331,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AlarmMuteRule.DeleteAlarmMuteRuleAsResult(new DeleteAlarmMuteRuleRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchAlarmMuteRuleApi.GraniteServiceVersion20100801DeleteAlarmMuteRule,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -274,6 +369,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DeleteAlarmMuteRuleAsResult(DeleteAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -324,6 +421,29 @@ catch (ApiException<GetAlarmMuteRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AlarmMuteRule.GetAlarmMuteRuleAsResult(new GetAlarmMuteRuleRequest
+{
+    XAmzTarget = XAmzTargetGetAlarmMuteRule.GraniteServiceVersion20100801GetAlarmMuteRule,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -342,6 +462,8 @@ catch (ApiException<GetAlarmMuteRuleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetAlarmMuteRuleError](src/AmazonCloudwatch/Errors/GetAlarmMuteRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAlarmMuteRuleError&gt;&gt; GetAlarmMuteRuleAsResult(GetAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +514,29 @@ catch (ApiException<ListAlarmMuteRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AlarmMuteRule.ListAlarmMuteRulesAsResult(new ListAlarmMuteRulesRequest
+{
+    XAmzTarget = XAmzTargetListAlarmMuteRules.GraniteServiceVersion20100801ListAlarmMuteRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +555,8 @@ catch (ApiException<ListAlarmMuteRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAlarmMuteRulesError](src/AmazonCloudwatch/Errors/ListAlarmMuteRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAlarmMuteRulesError&gt;&gt; ListAlarmMuteRulesAsResult(ListAlarmMuteRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -460,6 +607,29 @@ catch (ApiException<PutAlarmMuteRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AlarmMuteRule.PutAlarmMuteRuleAsResult(new PutAlarmMuteRuleRequest
+{
+    XAmzTarget = XAmzTargetPutAlarmMuteRule.GraniteServiceVersion20100801PutAlarmMuteRule,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -478,6 +648,8 @@ catch (ApiException<PutAlarmMuteRuleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutAlarmMuteRuleError](src/AmazonCloudwatch/Errors/PutAlarmMuteRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAlarmMuteRuleError&gt;&gt; PutAlarmMuteRuleAsResult(PutAlarmMuteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -532,6 +704,29 @@ catch (ApiException<DeleteAlarmsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alarms.DeleteAlarmsAsResult(new DeleteAlarmsRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchAlarmsApi.GraniteServiceVersion20100801DeleteAlarms,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -550,6 +745,8 @@ catch (ApiException<DeleteAlarmsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteAlarmsError](src/AmazonCloudwatch/Errors/DeleteAlarmsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAlarmsError&gt;&gt; DeleteAlarmsAsResult(DeleteAlarmsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -600,6 +797,29 @@ catch (ApiException<DescribeAlarmsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alarms.DescribeAlarmsAsResult(new DescribeAlarmsRequest
+{
+    XAmzTarget = XAmzTargetDescribeAlarms.GraniteServiceVersion20100801DescribeAlarms,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -618,6 +838,8 @@ catch (ApiException<DescribeAlarmsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeAlarmsError](src/AmazonCloudwatch/Errors/DescribeAlarmsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAlarmsError&gt;&gt; DescribeAlarmsAsResult(DescribeAlarmsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -665,6 +887,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alarms.DescribeAlarmsForMetricAsResult(new DescribeAlarmsForMetricRequest
+{
+    XAmzTarget = XAmzTargetDescribeAlarmsForMetric.GraniteServiceVersion20100801DescribeAlarmsForMetric,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -683,6 +925,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeAlarmsForMetricAsResult(DescribeAlarmsForMetricRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -733,6 +977,29 @@ catch (ApiException<PutMetricAlarmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alarms.PutMetricAlarmAsResult(new PutMetricAlarmRequest
+{
+    XAmzTarget = XAmzTargetPutMetricAlarm.GraniteServiceVersion20100801PutMetricAlarm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -751,6 +1018,8 @@ catch (ApiException<PutMetricAlarmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutMetricAlarmError](src/AmazonCloudwatch/Errors/PutMetricAlarmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutMetricAlarmError&gt;&gt; PutMetricAlarmAsResult(PutMetricAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -805,6 +1074,29 @@ catch (ApiException<AssociateDatasetKmsKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.AssociateDatasetKmsKeyAsResult(new AssociateDatasetKmsKeyRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchAmazonCloudwatchApiApi.GraniteServiceVersion20100801AssociateDatasetKmsKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -823,6 +1115,8 @@ catch (ApiException<AssociateDatasetKmsKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[AssociateDatasetKmsKeyError](src/AmazonCloudwatch/Errors/AssociateDatasetKmsKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateDatasetKmsKeyError&gt;&gt; AssociateDatasetKmsKeyAsResult(AssociateDatasetKmsKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -873,6 +1167,29 @@ catch (ApiException<DescribeAlarmContributorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.DescribeAlarmContributorsAsResult(new DescribeAlarmContributorsRequest
+{
+    XAmzTarget = XAmzTargetDescribeAlarmContributors.GraniteServiceVersion20100801DescribeAlarmContributors,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -891,6 +1208,8 @@ catch (ApiException<DescribeAlarmContributorsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeAlarmContributorsError](src/AmazonCloudwatch/Errors/DescribeAlarmContributorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAlarmContributorsError&gt;&gt; DescribeAlarmContributorsAsResult(DescribeAlarmContributorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -941,6 +1260,29 @@ catch (ApiException<DescribeAlarmHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.DescribeAlarmHistoryAsResult(new DescribeAlarmHistoryRequest
+{
+    XAmzTarget = XAmzTargetDescribeAlarmHistory.GraniteServiceVersion20100801DescribeAlarmHistory,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -959,6 +1301,8 @@ catch (ApiException<DescribeAlarmHistoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeAlarmHistoryError](src/AmazonCloudwatch/Errors/DescribeAlarmHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAlarmHistoryError&gt;&gt; DescribeAlarmHistoryAsResult(DescribeAlarmHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1006,6 +1350,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.DisableAlarmActionsAsResult(new DisableAlarmActionsRequest
+{
+    XAmzTarget = XAmzTargetDisableAlarmActions.GraniteServiceVersion20100801DisableAlarmActions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1024,6 +1388,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DisableAlarmActionsAsResult(DisableAlarmActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1074,6 +1440,29 @@ catch (ApiException<DisassociateDatasetKmsKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.DisassociateDatasetKmsKeyAsResult(new DisassociateDatasetKmsKeyRequest
+{
+    XAmzTarget = XAmzTargetDisassociateDatasetKmsKey.GraniteServiceVersion20100801DisassociateDatasetKmsKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1092,6 +1481,8 @@ catch (ApiException<DisassociateDatasetKmsKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DisassociateDatasetKmsKeyError](src/AmazonCloudwatch/Errors/DisassociateDatasetKmsKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateDatasetKmsKeyError&gt;&gt; DisassociateDatasetKmsKeyAsResult(DisassociateDatasetKmsKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1139,6 +1530,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.EnableAlarmActionsAsResult(new EnableAlarmActionsRequest
+{
+    XAmzTarget = XAmzTargetEnableAlarmActions.GraniteServiceVersion20100801EnableAlarmActions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1157,6 +1568,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; EnableAlarmActionsAsResult(EnableAlarmActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1207,6 +1620,29 @@ catch (ApiException<GetDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.GetDatasetAsResult(new GetDatasetRequest
+{
+    XAmzTarget = XAmzTargetGetDataset.GraniteServiceVersion20100801GetDataset,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1225,6 +1661,8 @@ catch (ApiException<GetDatasetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDatasetError](src/AmazonCloudwatch/Errors/GetDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDatasetError&gt;&gt; GetDatasetAsResult(GetDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1275,6 +1713,29 @@ catch (ApiException<GetInsightRuleReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.GetInsightRuleReportAsResult(new GetInsightRuleReportRequest
+{
+    XAmzTarget = XAmzTargetGetInsightRuleReport.GraniteServiceVersion20100801GetInsightRuleReport,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1293,6 +1754,8 @@ catch (ApiException<GetInsightRuleReportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetInsightRuleReportError](src/AmazonCloudwatch/Errors/GetInsightRuleReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetInsightRuleReportError&gt;&gt; GetInsightRuleReportAsResult(GetInsightRuleReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1343,6 +1806,29 @@ catch (ApiException<GetMetricDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.GetMetricDataAsResult(new GetMetricDataRequest
+{
+    XAmzTarget = XAmzTargetGetMetricData.GraniteServiceVersion20100801GetMetricData,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1361,6 +1847,8 @@ catch (ApiException<GetMetricDataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetMetricDataError](src/AmazonCloudwatch/Errors/GetMetricDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMetricDataError&gt;&gt; GetMetricDataAsResult(GetMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1411,6 +1899,29 @@ catch (ApiException<GetMetricStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.GetMetricStatisticsAsResult(new GetMetricStatisticsRequest
+{
+    XAmzTarget = XAmzTargetGetMetricStatistics.GraniteServiceVersion20100801GetMetricStatistics,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1429,6 +1940,8 @@ catch (ApiException<GetMetricStatisticsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetMetricStatisticsError](src/AmazonCloudwatch/Errors/GetMetricStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMetricStatisticsError&gt;&gt; GetMetricStatisticsAsResult(GetMetricStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1476,6 +1989,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.GetMetricWidgetImageAsResult(new GetMetricWidgetImageRequest
+{
+    XAmzTarget = XAmzTargetGetMetricWidgetImage.GraniteServiceVersion20100801GetMetricWidgetImage,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1494,6 +2027,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetMetricWidgetImageAsResult(GetMetricWidgetImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1544,6 +2079,29 @@ catch (ApiException<ListManagedInsightRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.ListManagedInsightRulesAsResult(new ListManagedInsightRulesRequest
+{
+    XAmzTarget = XAmzTargetListManagedInsightRules.GraniteServiceVersion20100801ListManagedInsightRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1562,6 +2120,8 @@ catch (ApiException<ListManagedInsightRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListManagedInsightRulesError](src/AmazonCloudwatch/Errors/ListManagedInsightRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListManagedInsightRulesError&gt;&gt; ListManagedInsightRulesAsResult(ListManagedInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1612,6 +2172,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.GraniteServiceVersion20100801ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1630,6 +2213,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonCloudwatch/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1681,6 +2266,33 @@ catch (ApiException<ListTagsForResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.ListTagsForResource1AsResult(new ListTagsForResource1Request
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApplicationSignalsListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetApplicationSignalsResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ApplicationSignalsResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1699,6 +2311,8 @@ catch (ApiException<ListTagsForResource1Error> ex)
 **OnSuccess**: <code>[ApplicationSignalsListTagsForResourceResponse](src/AmazonCloudwatch/Models/ApplicationSignalsListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource1Error](src/AmazonCloudwatch/Errors/ListTagsForResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApplicationSignalsListTagsForResourceResponse, ListTagsForResource1Error&gt;&gt; ListTagsForResource1AsResult(ListTagsForResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1748,6 +2362,31 @@ catch (ApiException<ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiErr
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(
+    new ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SyntheticsListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1766,6 +2405,8 @@ catch (ApiException<ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiErr
 **OnSuccess**: <code>[SyntheticsListTagsForResourceResponse](src/AmazonCloudwatch/Models/SyntheticsListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiError](src/AmazonCloudwatch/Errors/ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SyntheticsListTagsForResourceResponse, ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiError&gt;&gt; ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1816,6 +2457,29 @@ catch (ApiException<PutCompositeAlarmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.PutCompositeAlarmAsResult(new PutCompositeAlarmRequest
+{
+    XAmzTarget = XAmzTargetPutCompositeAlarm.GraniteServiceVersion20100801PutCompositeAlarm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1834,6 +2498,8 @@ catch (ApiException<PutCompositeAlarmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutCompositeAlarmError](src/AmazonCloudwatch/Errors/PutCompositeAlarmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutCompositeAlarmError&gt;&gt; PutCompositeAlarmAsResult(PutCompositeAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1884,6 +2550,29 @@ catch (ApiException<PutLogAlarmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.PutLogAlarmAsResult(new PutLogAlarmRequest
+{
+    XAmzTarget = XAmzTargetPutLogAlarm.GraniteServiceVersion20100801PutLogAlarm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1902,6 +2591,8 @@ catch (ApiException<PutLogAlarmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutLogAlarmError](src/AmazonCloudwatch/Errors/PutLogAlarmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutLogAlarmError&gt;&gt; PutLogAlarmAsResult(PutLogAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1952,6 +2643,29 @@ catch (ApiException<PutManagedInsightRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.PutManagedInsightRulesAsResult(new PutManagedInsightRulesRequest
+{
+    XAmzTarget = XAmzTargetPutManagedInsightRules.GraniteServiceVersion20100801PutManagedInsightRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1970,6 +2684,8 @@ catch (ApiException<PutManagedInsightRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutManagedInsightRulesError](src/AmazonCloudwatch/Errors/PutManagedInsightRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutManagedInsightRulesError&gt;&gt; PutManagedInsightRulesAsResult(PutManagedInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2020,6 +2736,29 @@ catch (ApiException<PutMetricAlarm2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.PutMetricAlarm2AsResult(new PutMetricAlarm2Request
+{
+    XAmzTarget = XAmzTargetPutMetricAlarm.GraniteServiceVersion20100801PutMetricAlarm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2038,6 +2777,8 @@ catch (ApiException<PutMetricAlarm2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutMetricAlarm2Error](src/AmazonCloudwatch/Errors/PutMetricAlarm2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutMetricAlarm2Error&gt;&gt; PutMetricAlarm2AsResult(PutMetricAlarm2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2088,6 +2829,29 @@ catch (ApiException<PutMetricDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.PutMetricDataAsResult(new PutMetricDataRequest
+{
+    XAmzTarget = XAmzTargetPutMetricData.GraniteServiceVersion20100801PutMetricData,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2106,6 +2870,8 @@ catch (ApiException<PutMetricDataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutMetricDataError](src/AmazonCloudwatch/Errors/PutMetricDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutMetricDataError&gt;&gt; PutMetricDataAsResult(PutMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2156,6 +2922,29 @@ catch (ApiException<SetAlarmStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.SetAlarmStateAsResult(new SetAlarmStateRequest
+{
+    XAmzTarget = XAmzTargetSetAlarmState.GraniteServiceVersion20100801SetAlarmState,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2174,6 +2963,8 @@ catch (ApiException<SetAlarmStateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[SetAlarmStateError](src/AmazonCloudwatch/Errors/SetAlarmStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SetAlarmStateError&gt;&gt; SetAlarmStateAsResult(SetAlarmStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2224,6 +3015,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.TagResourceAsResult(new TagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetTagResource.GraniteServiceVersion20100801TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2242,6 +3056,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonCloudwatch/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2293,6 +3109,33 @@ catch (ApiException<TagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.TagResource1AsResult(new TagResource1Request
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetTooManyTagsException(out var payload))
+    {
+        // TODO: Handle 'payload' of type TooManyTagsException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2311,6 +3154,8 @@ catch (ApiException<TagResource1Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TagResource1Error](src/AmazonCloudwatch/Errors/TagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResource1Error&gt;&gt; TagResource1AsResult(TagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2360,6 +3205,31 @@ catch (ApiException<TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.TagResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(
+    new TagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2378,6 +3248,8 @@ catch (ApiException<TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError](src/AmazonCloudwatch/Errors/TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError&gt;&gt; TagResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(TagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2427,6 +3299,31 @@ catch (ApiException<TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlul
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsAsResult(
+    new TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetApplicationSignalsServiceQuotaExceededException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ApplicationSignalsServiceQuotaExceededException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2445,6 +3342,8 @@ catch (ApiException<TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlul
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsError](src/AmazonCloudwatch/Errors/TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsError&gt;&gt; TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsAsResult(TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2495,6 +3394,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.UntagResourceAsResult(new UntagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.GraniteServiceVersion20100801UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2513,6 +3435,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonCloudwatch/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2566,6 +3490,35 @@ catch (ApiException<UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError> ex
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(
+    new UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest
+    {
+        ResourceArn = "some example string",
+        TagKeys = ["some example string"],
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2584,6 +3537,8 @@ catch (ApiException<UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError> ex
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError](src/AmazonCloudwatch/Errors/UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError&gt;&gt; UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2633,6 +3588,31 @@ catch (ApiException<UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonCloudwatchApi.UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostAsResult(
+    new UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetApplicationSignalsResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ApplicationSignalsResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2651,6 +3631,8 @@ catch (ApiException<UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError](src/AmazonCloudwatch/Errors/UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError&gt;&gt; UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostAsResult(UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2705,6 +3687,29 @@ catch (ApiException<DeleteAnomalyDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnomalyDetectorApi.DeleteAnomalyDetectorAsResult(new DeleteAnomalyDetectorRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchAnomalyDetectorApi.GraniteServiceVersion20100801DeleteAnomalyDetector,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2723,6 +3728,8 @@ catch (ApiException<DeleteAnomalyDetectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteAnomalyDetectorError](src/AmazonCloudwatch/Errors/DeleteAnomalyDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAnomalyDetectorError&gt;&gt; DeleteAnomalyDetectorAsResult(DeleteAnomalyDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2773,6 +3780,29 @@ catch (ApiException<DescribeAnomalyDetectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnomalyDetectorApi.DescribeAnomalyDetectorsAsResult(new DescribeAnomalyDetectorsRequest
+{
+    XAmzTarget = XAmzTargetDescribeAnomalyDetectors.GraniteServiceVersion20100801DescribeAnomalyDetectors,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2791,6 +3821,8 @@ catch (ApiException<DescribeAnomalyDetectorsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeAnomalyDetectorsError](src/AmazonCloudwatch/Errors/DescribeAnomalyDetectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeAnomalyDetectorsError&gt;&gt; DescribeAnomalyDetectorsAsResult(DescribeAnomalyDetectorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2841,6 +3873,29 @@ catch (ApiException<PutAnomalyDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnomalyDetectorApi.PutAnomalyDetectorAsResult(new PutAnomalyDetectorRequest
+{
+    XAmzTarget = XAmzTargetPutAnomalyDetector.GraniteServiceVersion20100801PutAnomalyDetector,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2859,6 +3914,8 @@ catch (ApiException<PutAnomalyDetectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutAnomalyDetectorError](src/AmazonCloudwatch/Errors/PutAnomalyDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAnomalyDetectorError&gt;&gt; PutAnomalyDetectorAsResult(PutAnomalyDetectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2913,6 +3970,29 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Application.CreateApplicationAsResult(new CreateApplicationOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchApplicationApi.Ec2WindowsBarleyServiceCreateApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2931,6 +4011,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonCloudwatch/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2981,6 +4063,29 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Application.DeleteApplicationAsResult(new DeleteApplicationOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteApplication.Ec2WindowsBarleyServiceDeleteApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2999,6 +4104,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonCloudwatch/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3049,6 +4156,29 @@ catch (ApiException<DescribeApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Application.DescribeApplicationAsResult(new DescribeApplicationOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeApplication.Ec2WindowsBarleyServiceDescribeApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3067,6 +4197,8 @@ catch (ApiException<DescribeApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeApplicationError](src/AmazonCloudwatch/Errors/DescribeApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeApplicationError&gt;&gt; DescribeApplicationAsResult(DescribeApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3117,6 +4249,29 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Application.ListApplicationsAsResult(new ListApplicationsOperationRequest
+{
+    XAmzTarget = XAmzTargetListApplications.Ec2WindowsBarleyServiceListApplications,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3135,6 +4290,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonCloudwatch/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3185,6 +4342,29 @@ catch (ApiException<UpdateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Application.UpdateApplicationAsResult(new UpdateApplicationOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateApplication.Ec2WindowsBarleyServiceUpdateApplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3203,6 +4383,8 @@ catch (ApiException<UpdateApplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateApplicationError](src/AmazonCloudwatch/Errors/UpdateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateApplicationError&gt;&gt; UpdateApplicationAsResult(UpdateApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3255,6 +4437,30 @@ catch (ApiException<CreateAppMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppmonitorApi.CreateAppMonitorAsResult(new CreateAppMonitorRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAppMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3273,6 +4479,8 @@ catch (ApiException<CreateAppMonitorError> ex)
 **OnSuccess**: <code>[CreateAppMonitorResponse](src/AmazonCloudwatch/Models/CreateAppMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateAppMonitorError](src/AmazonCloudwatch/Errors/CreateAppMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAppMonitorResponse, CreateAppMonitorError&gt;&gt; CreateAppMonitorAsResult(CreateAppMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3324,6 +4532,33 @@ catch (ApiException<DeleteAppMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppmonitorApi.DeleteAppMonitorAsResult(new DeleteAppMonitorRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3342,6 +4577,8 @@ catch (ApiException<DeleteAppMonitorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteAppMonitorError](src/AmazonCloudwatch/Errors/DeleteAppMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAppMonitorError&gt;&gt; DeleteAppMonitorAsResult(DeleteAppMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3390,6 +4627,33 @@ catch (ApiException<GetAppMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppmonitorApi.GetAppMonitorAsResult(new GetAppMonitorRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAppMonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3408,6 +4672,8 @@ catch (ApiException<GetAppMonitorError> ex)
 **OnSuccess**: <code>[GetAppMonitorResponse](src/AmazonCloudwatch/Models/GetAppMonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetAppMonitorError](src/AmazonCloudwatch/Errors/GetAppMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAppMonitorResponse, GetAppMonitorError&gt;&gt; GetAppMonitorAsResult(GetAppMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3456,6 +4722,30 @@ catch (ApiException<ListAppMonitorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppmonitorApi.ListAppMonitorsAsResult(new ListAppMonitorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAppMonitorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3474,6 +4764,8 @@ catch (ApiException<ListAppMonitorsError> ex)
 **OnSuccess**: <code>[ListAppMonitorsResponse](src/AmazonCloudwatch/Models/ListAppMonitorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAppMonitorsError](src/AmazonCloudwatch/Errors/ListAppMonitorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAppMonitorsResponse, ListAppMonitorsError&gt;&gt; ListAppMonitorsAsResult(ListAppMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3522,6 +4814,30 @@ catch (ApiException<PutRumEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppmonitorApi.PutRumEventsAsResult(new PutRumEventsRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3540,6 +4856,8 @@ catch (ApiException<PutRumEventsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutRumEventsError](src/AmazonCloudwatch/Errors/PutRumEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutRumEventsError&gt;&gt; PutRumEventsAsResult(PutRumEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3591,6 +4909,33 @@ catch (ApiException<UpdateAppMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppmonitorApi.UpdateAppMonitorAsResult(new UpdateAppMonitorRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3609,6 +4954,8 @@ catch (ApiException<UpdateAppMonitorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateAppMonitorError](src/AmazonCloudwatch/Errors/UpdateAppMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateAppMonitorError&gt;&gt; UpdateAppMonitorAsResult(UpdateAppMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3661,6 +5008,30 @@ catch (ApiException<CreateCanaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CanaryApi.CreateCanaryAsResult(new CreateCanaryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCanaryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3679,6 +5050,8 @@ catch (ApiException<CreateCanaryError> ex)
 **OnSuccess**: <code>[CreateCanaryResponse](src/AmazonCloudwatch/Models/CreateCanaryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateCanaryError](src/AmazonCloudwatch/Errors/CreateCanaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCanaryResponse, CreateCanaryError&gt;&gt; CreateCanaryAsResult(CreateCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3727,6 +5100,30 @@ catch (ApiException<DeleteCanaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CanaryApi.DeleteCanaryAsResult(new DeleteCanaryRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3745,6 +5142,8 @@ catch (ApiException<DeleteCanaryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteCanaryError](src/AmazonCloudwatch/Errors/DeleteCanaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCanaryError&gt;&gt; DeleteCanaryAsResult(DeleteCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3793,6 +5192,30 @@ catch (ApiException<DescribeCanariesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CanaryApi.DescribeCanariesAsResult(new DescribeCanariesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCanariesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3811,6 +5234,8 @@ catch (ApiException<DescribeCanariesError> ex)
 **OnSuccess**: <code>[DescribeCanariesResponse](src/AmazonCloudwatch/Models/DescribeCanariesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeCanariesError](src/AmazonCloudwatch/Errors/DescribeCanariesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCanariesResponse, DescribeCanariesError&gt;&gt; DescribeCanariesAsResult(DescribeCanariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3859,6 +5284,30 @@ catch (ApiException<DescribeCanariesLastRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CanaryApi.DescribeCanariesLastRunAsResult(new DescribeCanariesLastRunRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCanariesLastRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3877,6 +5326,8 @@ catch (ApiException<DescribeCanariesLastRunError> ex)
 **OnSuccess**: <code>[DescribeCanariesLastRunResponse](src/AmazonCloudwatch/Models/DescribeCanariesLastRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeCanariesLastRunError](src/AmazonCloudwatch/Errors/DescribeCanariesLastRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCanariesLastRunResponse, DescribeCanariesLastRunError&gt;&gt; DescribeCanariesLastRunAsResult(DescribeCanariesLastRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3925,6 +5376,30 @@ catch (ApiException<GetCanaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CanaryApi.GetCanaryAsResult(new GetCanaryRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCanaryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3943,6 +5418,8 @@ catch (ApiException<GetCanaryError> ex)
 **OnSuccess**: <code>[GetCanaryResponse](src/AmazonCloudwatch/Models/GetCanaryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetCanaryError](src/AmazonCloudwatch/Errors/GetCanaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCanaryResponse, GetCanaryError&gt;&gt; GetCanaryAsResult(GetCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3991,6 +5468,30 @@ catch (ApiException<UpdateCanaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CanaryApi.UpdateCanaryAsResult(new UpdateCanaryRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4009,6 +5510,8 @@ catch (ApiException<UpdateCanaryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateCanaryError](src/AmazonCloudwatch/Errors/UpdateCanaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCanaryError&gt;&gt; UpdateCanaryAsResult(UpdateCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4063,6 +5566,29 @@ catch (ApiException<CreateComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Component.CreateComponentAsResult(new CreateComponentOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchComponentApi.Ec2WindowsBarleyServiceCreateComponent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4081,6 +5607,8 @@ catch (ApiException<CreateComponentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateComponentError](src/AmazonCloudwatch/Errors/CreateComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateComponentError&gt;&gt; CreateComponentAsResult(CreateComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4131,6 +5659,29 @@ catch (ApiException<DeleteComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Component.DeleteComponentAsResult(new DeleteComponentOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteComponent.Ec2WindowsBarleyServiceDeleteComponent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4149,6 +5700,8 @@ catch (ApiException<DeleteComponentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteComponentError](src/AmazonCloudwatch/Errors/DeleteComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteComponentError&gt;&gt; DeleteComponentAsResult(DeleteComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4199,6 +5752,29 @@ catch (ApiException<DescribeComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Component.DescribeComponentAsResult(new DescribeComponentOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeComponent.Ec2WindowsBarleyServiceDescribeComponent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4217,6 +5793,8 @@ catch (ApiException<DescribeComponentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeComponentError](src/AmazonCloudwatch/Errors/DescribeComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeComponentError&gt;&gt; DescribeComponentAsResult(DescribeComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4267,6 +5845,29 @@ catch (ApiException<ListComponentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Component.ListComponentsAsResult(new ListComponentsOperationRequest
+{
+    XAmzTarget = XAmzTargetListComponents.Ec2WindowsBarleyServiceListComponents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4285,6 +5886,8 @@ catch (ApiException<ListComponentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListComponentsError](src/AmazonCloudwatch/Errors/ListComponentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListComponentsError&gt;&gt; ListComponentsAsResult(ListComponentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4335,6 +5938,29 @@ catch (ApiException<UpdateComponentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Component.UpdateComponentAsResult(new UpdateComponentOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateComponent.Ec2WindowsBarleyServiceUpdateComponent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4353,6 +5979,8 @@ catch (ApiException<UpdateComponentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateComponentError](src/AmazonCloudwatch/Errors/UpdateComponentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateComponentError&gt;&gt; UpdateComponentAsResult(UpdateComponentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4407,6 +6035,29 @@ catch (ApiException<DeleteDashboardsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.DeleteDashboardsAsResult(new DeleteDashboardsRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchDashboardsApi.GraniteServiceVersion20100801DeleteDashboards,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4425,6 +6076,8 @@ catch (ApiException<DeleteDashboardsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDashboardsError](src/AmazonCloudwatch/Errors/DeleteDashboardsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDashboardsError&gt;&gt; DeleteDashboardsAsResult(DeleteDashboardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4475,6 +6128,29 @@ catch (ApiException<GetDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.GetDashboardAsResult(new GetDashboardRequest
+{
+    XAmzTarget = XAmzTargetGetDashboard.GraniteServiceVersion20100801GetDashboard,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4493,6 +6169,8 @@ catch (ApiException<GetDashboardError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDashboardError](src/AmazonCloudwatch/Errors/GetDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDashboardError&gt;&gt; GetDashboardAsResult(GetDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4543,6 +6221,29 @@ catch (ApiException<ListDashboardsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.ListDashboardsAsResult(new ListDashboardsRequest
+{
+    XAmzTarget = XAmzTargetListDashboards.GraniteServiceVersion20100801ListDashboards,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4561,6 +6262,8 @@ catch (ApiException<ListDashboardsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListDashboardsError](src/AmazonCloudwatch/Errors/ListDashboardsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDashboardsError&gt;&gt; ListDashboardsAsResult(ListDashboardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4611,6 +6314,29 @@ catch (ApiException<PutDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.PutDashboardAsResult(new PutDashboardRequest
+{
+    XAmzTarget = XAmzTargetPutDashboard.GraniteServiceVersion20100801PutDashboard,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4629,6 +6355,8 @@ catch (ApiException<PutDashboardError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDashboardError](src/AmazonCloudwatch/Errors/PutDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDashboardError&gt;&gt; PutDashboardAsResult(PutDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4683,6 +6411,30 @@ catch (ApiException<DeleteDataProtectionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProtectionPolicy.DeleteDataProtectionPolicyAsResult(
+    new DeleteDataProtectionPolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchDataProtectionPolicyApi.Logs20140328DeleteDataProtectionPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4701,6 +6453,8 @@ catch (ApiException<DeleteDataProtectionPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDataProtectionPolicyError](src/AmazonCloudwatch/Errors/DeleteDataProtectionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDataProtectionPolicyError&gt;&gt; DeleteDataProtectionPolicyAsResult(DeleteDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4751,6 +6505,30 @@ catch (ApiException<GetDataProtectionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProtectionPolicy.GetDataProtectionPolicyAsResult(
+    new GetDataProtectionPolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetGetDataProtectionPolicy.Logs20140328GetDataProtectionPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4769,6 +6547,8 @@ catch (ApiException<GetDataProtectionPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDataProtectionPolicyError](src/AmazonCloudwatch/Errors/GetDataProtectionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDataProtectionPolicyError&gt;&gt; GetDataProtectionPolicyAsResult(GetDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4819,6 +6599,30 @@ catch (ApiException<PutDataProtectionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProtectionPolicy.PutDataProtectionPolicyAsResult(
+    new PutDataProtectionPolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetPutDataProtectionPolicy.Logs20140328PutDataProtectionPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4837,6 +6641,8 @@ catch (ApiException<PutDataProtectionPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDataProtectionPolicyError](src/AmazonCloudwatch/Errors/PutDataProtectionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDataProtectionPolicyError&gt;&gt; PutDataProtectionPolicyAsResult(PutDataProtectionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4891,6 +6697,29 @@ catch (ApiException<CreateDeliveryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryApi.CreateDeliveryAsResult(new CreateDeliveryOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchDeliveryApi.Logs20140328CreateDelivery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4909,6 +6738,8 @@ catch (ApiException<CreateDeliveryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateDeliveryError](src/AmazonCloudwatch/Errors/CreateDeliveryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDeliveryError&gt;&gt; CreateDeliveryAsResult(CreateDeliveryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4959,6 +6790,29 @@ catch (ApiException<DeleteDeliveryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryApi.DeleteDeliveryAsResult(new DeleteDeliveryOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteDelivery.Logs20140328DeleteDelivery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4977,6 +6831,8 @@ catch (ApiException<DeleteDeliveryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDeliveryError](src/AmazonCloudwatch/Errors/DeleteDeliveryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeliveryError&gt;&gt; DeleteDeliveryAsResult(DeleteDeliveryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5027,6 +6883,29 @@ catch (ApiException<DescribeDeliveriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryApi.DescribeDeliveriesAsResult(new DescribeDeliveriesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDeliveries.Logs20140328DescribeDeliveries,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5045,6 +6924,8 @@ catch (ApiException<DescribeDeliveriesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeDeliveriesError](src/AmazonCloudwatch/Errors/DescribeDeliveriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDeliveriesError&gt;&gt; DescribeDeliveriesAsResult(DescribeDeliveriesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5095,6 +6976,29 @@ catch (ApiException<GetDeliveryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryApi.GetDeliveryAsResult(new GetDeliveryOperationRequest
+{
+    XAmzTarget = XAmzTargetGetDelivery.Logs20140328GetDelivery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5113,6 +7017,8 @@ catch (ApiException<GetDeliveryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDeliveryError](src/AmazonCloudwatch/Errors/GetDeliveryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeliveryError&gt;&gt; GetDeliveryAsResult(GetDeliveryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5167,6 +7073,30 @@ catch (ApiException<DeleteDeliveryDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationApi.DeleteDeliveryDestinationAsResult(
+    new DeleteDeliveryDestinationOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchDeliveryDestinationApi.Logs20140328DeleteDeliveryDestination,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5185,6 +7115,8 @@ catch (ApiException<DeleteDeliveryDestinationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDeliveryDestinationError](src/AmazonCloudwatch/Errors/DeleteDeliveryDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeliveryDestinationError&gt;&gt; DeleteDeliveryDestinationAsResult(DeleteDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5235,6 +7167,30 @@ catch (ApiException<DescribeDeliveryDestinationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationApi.DescribeDeliveryDestinationsAsResult(
+    new DescribeDeliveryDestinationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeDeliveryDestinations.Logs20140328DescribeDeliveryDestinations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5253,6 +7209,8 @@ catch (ApiException<DescribeDeliveryDestinationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeDeliveryDestinationsError](src/AmazonCloudwatch/Errors/DescribeDeliveryDestinationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDeliveryDestinationsError&gt;&gt; DescribeDeliveryDestinationsAsResult(DescribeDeliveryDestinationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5303,6 +7261,30 @@ catch (ApiException<GetDeliveryDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationApi.GetDeliveryDestinationAsResult(
+    new GetDeliveryDestinationOperationRequest
+    {
+        XAmzTarget = XAmzTargetGetDeliveryDestination.Logs20140328GetDeliveryDestination,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5321,6 +7303,8 @@ catch (ApiException<GetDeliveryDestinationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDeliveryDestinationError](src/AmazonCloudwatch/Errors/GetDeliveryDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeliveryDestinationError&gt;&gt; GetDeliveryDestinationAsResult(GetDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5371,6 +7355,30 @@ catch (ApiException<PutDeliveryDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationApi.PutDeliveryDestinationAsResult(
+    new PutDeliveryDestinationOperationRequest
+    {
+        XAmzTarget = XAmzTargetPutDeliveryDestination.Logs20140328PutDeliveryDestination,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5389,6 +7397,8 @@ catch (ApiException<PutDeliveryDestinationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDeliveryDestinationError](src/AmazonCloudwatch/Errors/PutDeliveryDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDeliveryDestinationError&gt;&gt; PutDeliveryDestinationAsResult(PutDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5444,6 +7454,30 @@ catch (ApiException<DeleteDeliveryDestinationPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationPolicy.DeleteDeliveryDestinationPolicyAsResult(
+    new DeleteDeliveryDestinationPolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchDeliveryDestinationPolicyApi.Logs20140328DeleteDeliveryDestinationPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5462,6 +7496,8 @@ catch (ApiException<DeleteDeliveryDestinationPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDeliveryDestinationPolicyError](src/AmazonCloudwatch/Errors/DeleteDeliveryDestinationPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeliveryDestinationPolicyError&gt;&gt; DeleteDeliveryDestinationPolicyAsResult(DeleteDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5512,6 +7548,30 @@ catch (ApiException<GetDeliveryDestinationPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationPolicy.GetDeliveryDestinationPolicyAsResult(
+    new GetDeliveryDestinationPolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetGetDeliveryDestinationPolicy.Logs20140328GetDeliveryDestinationPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5530,6 +7590,8 @@ catch (ApiException<GetDeliveryDestinationPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDeliveryDestinationPolicyError](src/AmazonCloudwatch/Errors/GetDeliveryDestinationPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeliveryDestinationPolicyError&gt;&gt; GetDeliveryDestinationPolicyAsResult(GetDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5580,6 +7642,30 @@ catch (ApiException<PutDeliveryDestinationPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryDestinationPolicy.PutDeliveryDestinationPolicyAsResult(
+    new PutDeliveryDestinationPolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetPutDeliveryDestinationPolicy.Logs20140328PutDeliveryDestinationPolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5598,6 +7684,8 @@ catch (ApiException<PutDeliveryDestinationPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDeliveryDestinationPolicyError](src/AmazonCloudwatch/Errors/PutDeliveryDestinationPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDeliveryDestinationPolicyError&gt;&gt; PutDeliveryDestinationPolicyAsResult(PutDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5652,6 +7740,29 @@ catch (ApiException<DeleteDeliverySourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliverySourceApi.DeleteDeliverySourceAsResult(new DeleteDeliverySourceOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchDeliverySourceApi.Logs20140328DeleteDeliverySource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5670,6 +7781,8 @@ catch (ApiException<DeleteDeliverySourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDeliverySourceError](src/AmazonCloudwatch/Errors/DeleteDeliverySourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeliverySourceError&gt;&gt; DeleteDeliverySourceAsResult(DeleteDeliverySourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5720,6 +7833,29 @@ catch (ApiException<DescribeDeliverySourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliverySourceApi.DescribeDeliverySourcesAsResult(new DescribeDeliverySourcesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDeliverySources.Logs20140328DescribeDeliverySources,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5738,6 +7874,8 @@ catch (ApiException<DescribeDeliverySourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeDeliverySourcesError](src/AmazonCloudwatch/Errors/DescribeDeliverySourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDeliverySourcesError&gt;&gt; DescribeDeliverySourcesAsResult(DescribeDeliverySourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5788,6 +7926,29 @@ catch (ApiException<GetDeliverySourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliverySourceApi.GetDeliverySourceAsResult(new GetDeliverySourceOperationRequest
+{
+    XAmzTarget = XAmzTargetGetDeliverySource.Logs20140328GetDeliverySource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5806,6 +7967,8 @@ catch (ApiException<GetDeliverySourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetDeliverySourceError](src/AmazonCloudwatch/Errors/GetDeliverySourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDeliverySourceError&gt;&gt; GetDeliverySourceAsResult(GetDeliverySourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5856,6 +8019,29 @@ catch (ApiException<PutDeliverySourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliverySourceApi.PutDeliverySourceAsResult(new PutDeliverySourceOperationRequest
+{
+    XAmzTarget = XAmzTargetPutDeliverySource.Logs20140328PutDeliverySource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5874,6 +8060,8 @@ catch (ApiException<PutDeliverySourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDeliverySourceError](src/AmazonCloudwatch/Errors/PutDeliverySourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDeliverySourceError&gt;&gt; PutDeliverySourceAsResult(PutDeliverySourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5928,6 +8116,29 @@ catch (ApiException<DeleteDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationApi.DeleteDestinationAsResult(new DeleteDestinationOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchDestinationApi.Logs20140328DeleteDestination,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5946,6 +8157,8 @@ catch (ApiException<DeleteDestinationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteDestinationError](src/AmazonCloudwatch/Errors/DeleteDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDestinationError&gt;&gt; DeleteDestinationAsResult(DeleteDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5996,6 +8209,29 @@ catch (ApiException<DescribeDestinationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationApi.DescribeDestinationsAsResult(new DescribeDestinationsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDestinations.Logs20140328DescribeDestinations,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6014,6 +8250,8 @@ catch (ApiException<DescribeDestinationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeDestinationsError](src/AmazonCloudwatch/Errors/DescribeDestinationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDestinationsError&gt;&gt; DescribeDestinationsAsResult(DescribeDestinationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6064,6 +8302,29 @@ catch (ApiException<PutDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationApi.PutDestinationAsResult(new PutDestinationOperationRequest
+{
+    XAmzTarget = XAmzTargetPutDestination.Logs20140328PutDestination,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6082,6 +8343,8 @@ catch (ApiException<PutDestinationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDestinationError](src/AmazonCloudwatch/Errors/PutDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDestinationError&gt;&gt; PutDestinationAsResult(PutDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6136,6 +8399,29 @@ catch (ApiException<CancelExportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExportTaskApi.CancelExportTaskAsResult(new CancelExportTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchExportTaskApi.Logs20140328CancelExportTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6154,6 +8440,8 @@ catch (ApiException<CancelExportTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CancelExportTaskError](src/AmazonCloudwatch/Errors/CancelExportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelExportTaskError&gt;&gt; CancelExportTaskAsResult(CancelExportTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6204,6 +8492,29 @@ catch (ApiException<CreateExportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExportTaskApi.CreateExportTaskAsResult(new CreateExportTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateExportTask.Logs20140328CreateExportTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6222,6 +8533,8 @@ catch (ApiException<CreateExportTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateExportTaskError](src/AmazonCloudwatch/Errors/CreateExportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateExportTaskError&gt;&gt; CreateExportTaskAsResult(CreateExportTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6272,6 +8585,29 @@ catch (ApiException<DescribeExportTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExportTaskApi.DescribeExportTasksAsResult(new DescribeExportTasksOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeExportTasks.Logs20140328DescribeExportTasks,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6290,6 +8626,8 @@ catch (ApiException<DescribeExportTasksError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeExportTasksError](src/AmazonCloudwatch/Errors/DescribeExportTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeExportTasksError&gt;&gt; DescribeExportTasksAsResult(DescribeExportTasksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6342,6 +8680,30 @@ catch (ApiException<CreateGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupApi.CreateGroupAsResult(new CreateGroupRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6360,6 +8722,8 @@ catch (ApiException<CreateGroupError> ex)
 **OnSuccess**: <code>[CreateGroupResponse](src/AmazonCloudwatch/Models/CreateGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateGroupError](src/AmazonCloudwatch/Errors/CreateGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGroupResponse, CreateGroupError&gt;&gt; CreateGroupAsResult(CreateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6411,6 +8775,33 @@ catch (ApiException<DeleteGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupApi.DeleteGroupAsResult(new DeleteGroupRequest
+{
+    GroupIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6429,6 +8820,8 @@ catch (ApiException<DeleteGroupError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteGroupError](src/AmazonCloudwatch/Errors/DeleteGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteGroupError&gt;&gt; DeleteGroupAsResult(DeleteGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6477,6 +8870,30 @@ catch (ApiException<GetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupApi.GetGroupAsResult(new GetGroupRequest { GroupIdentifier = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6495,6 +8912,8 @@ catch (ApiException<GetGroupError> ex)
 **OnSuccess**: <code>[GetGroupResponse](src/AmazonCloudwatch/Models/GetGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetGroupError](src/AmazonCloudwatch/Errors/GetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGroupResponse, GetGroupError&gt;&gt; GetGroupAsResult(GetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6546,6 +8965,33 @@ catch (ApiException<ListAssociatedGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupApi.ListAssociatedGroupsAsResult(new ListAssociatedGroupsRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssociatedGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6564,6 +9010,8 @@ catch (ApiException<ListAssociatedGroupsError> ex)
 **OnSuccess**: <code>[ListAssociatedGroupsResponse](src/AmazonCloudwatch/Models/ListAssociatedGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAssociatedGroupsError](src/AmazonCloudwatch/Errors/ListAssociatedGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssociatedGroupsResponse, ListAssociatedGroupsError&gt;&gt; ListAssociatedGroupsAsResult(ListAssociatedGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6612,6 +9060,30 @@ catch (ApiException<ListGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GroupApi.ListGroupsAsResult(new ListGroupsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6630,6 +9102,8 @@ catch (ApiException<ListGroupsError> ex)
 **OnSuccess**: <code>[ListGroupsResponse](src/AmazonCloudwatch/Models/ListGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListGroupsError](src/AmazonCloudwatch/Errors/ListGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupsResponse, ListGroupsError&gt;&gt; ListGroupsAsResult(ListGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6684,6 +9158,29 @@ catch (ApiException<CancelImportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ImportTask.CancelImportTaskAsResult(new CancelImportTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchImportTaskApi.Logs20140328CancelImportTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6702,6 +9199,8 @@ catch (ApiException<CancelImportTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CancelImportTaskError](src/AmazonCloudwatch/Errors/CancelImportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelImportTaskError&gt;&gt; CancelImportTaskAsResult(CancelImportTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6752,6 +9251,29 @@ catch (ApiException<CreateImportTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ImportTask.CreateImportTaskAsResult(new CreateImportTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateImportTask.Logs20140328CreateImportTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6770,6 +9292,8 @@ catch (ApiException<CreateImportTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateImportTaskError](src/AmazonCloudwatch/Errors/CreateImportTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateImportTaskError&gt;&gt; CreateImportTaskAsResult(CreateImportTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6820,6 +9344,29 @@ catch (ApiException<DescribeImportTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ImportTask.DescribeImportTasksAsResult(new DescribeImportTasksOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeImportTasks.Logs20140328DescribeImportTasks,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6838,6 +9385,8 @@ catch (ApiException<DescribeImportTasksError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeImportTasksError](src/AmazonCloudwatch/Errors/DescribeImportTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeImportTasksError&gt;&gt; DescribeImportTasksAsResult(DescribeImportTasksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6892,6 +9441,29 @@ catch (ApiException<DeleteIndexPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexPolicyApi.DeleteIndexPolicyAsResult(new DeleteIndexPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchIndexPolicyApi.Logs20140328DeleteIndexPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6910,6 +9482,8 @@ catch (ApiException<DeleteIndexPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteIndexPolicyError](src/AmazonCloudwatch/Errors/DeleteIndexPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIndexPolicyError&gt;&gt; DeleteIndexPolicyAsResult(DeleteIndexPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6960,6 +9534,29 @@ catch (ApiException<DescribeIndexPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexPolicyApi.DescribeIndexPoliciesAsResult(new DescribeIndexPoliciesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeIndexPolicies.Logs20140328DescribeIndexPolicies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6978,6 +9575,8 @@ catch (ApiException<DescribeIndexPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeIndexPoliciesError](src/AmazonCloudwatch/Errors/DescribeIndexPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeIndexPoliciesError&gt;&gt; DescribeIndexPoliciesAsResult(DescribeIndexPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7028,6 +9627,29 @@ catch (ApiException<PutIndexPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexPolicyApi.PutIndexPolicyAsResult(new PutIndexPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutIndexPolicy.Logs20140328PutIndexPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7046,6 +9668,8 @@ catch (ApiException<PutIndexPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutIndexPolicyError](src/AmazonCloudwatch/Errors/PutIndexPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutIndexPolicyError&gt;&gt; PutIndexPolicyAsResult(PutIndexPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7100,6 +9724,29 @@ catch (ApiException<DeleteInsightRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightRuleApi.DeleteInsightRulesAsResult(new DeleteInsightRulesRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchInsightRuleApi.GraniteServiceVersion20100801DeleteInsightRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7118,6 +9765,8 @@ catch (ApiException<DeleteInsightRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteInsightRulesError](src/AmazonCloudwatch/Errors/DeleteInsightRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteInsightRulesError&gt;&gt; DeleteInsightRulesAsResult(DeleteInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7168,6 +9817,29 @@ catch (ApiException<DescribeInsightRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightRuleApi.DescribeInsightRulesAsResult(new DescribeInsightRulesRequest
+{
+    XAmzTarget = XAmzTargetDescribeInsightRules.GraniteServiceVersion20100801DescribeInsightRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7186,6 +9858,8 @@ catch (ApiException<DescribeInsightRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeInsightRulesError](src/AmazonCloudwatch/Errors/DescribeInsightRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeInsightRulesError&gt;&gt; DescribeInsightRulesAsResult(DescribeInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7236,6 +9910,29 @@ catch (ApiException<DisableInsightRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightRuleApi.DisableInsightRulesAsResult(new DisableInsightRulesRequest
+{
+    XAmzTarget = XAmzTargetDisableInsightRules.GraniteServiceVersion20100801DisableInsightRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7254,6 +9951,8 @@ catch (ApiException<DisableInsightRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DisableInsightRulesError](src/AmazonCloudwatch/Errors/DisableInsightRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisableInsightRulesError&gt;&gt; DisableInsightRulesAsResult(DisableInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7304,6 +10003,29 @@ catch (ApiException<EnableInsightRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightRuleApi.EnableInsightRulesAsResult(new EnableInsightRulesRequest
+{
+    XAmzTarget = XAmzTargetEnableInsightRules.GraniteServiceVersion20100801EnableInsightRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7322,6 +10044,8 @@ catch (ApiException<EnableInsightRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[EnableInsightRulesError](src/AmazonCloudwatch/Errors/EnableInsightRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EnableInsightRulesError&gt;&gt; EnableInsightRulesAsResult(EnableInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7372,6 +10096,29 @@ catch (ApiException<PutInsightRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightRuleApi.PutInsightRuleAsResult(new PutInsightRuleRequest
+{
+    XAmzTarget = XAmzTargetPutInsightRule.GraniteServiceVersion20100801PutInsightRule,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7390,6 +10137,8 @@ catch (ApiException<PutInsightRuleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutInsightRuleError](src/AmazonCloudwatch/Errors/PutInsightRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutInsightRuleError&gt;&gt; PutInsightRuleAsResult(PutInsightRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7444,6 +10193,29 @@ catch (ApiException<DeleteIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integration.DeleteIntegrationAsResult(new DeleteIntegrationOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchIntegrationApi.Logs20140328DeleteIntegration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7462,6 +10234,8 @@ catch (ApiException<DeleteIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteIntegrationError](src/AmazonCloudwatch/Errors/DeleteIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIntegrationError&gt;&gt; DeleteIntegrationAsResult(DeleteIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7512,6 +10286,29 @@ catch (ApiException<GetIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integration.GetIntegrationAsResult(new GetIntegrationOperationRequest
+{
+    XAmzTarget = XAmzTargetGetIntegration.Logs20140328GetIntegration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7530,6 +10327,8 @@ catch (ApiException<GetIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetIntegrationError](src/AmazonCloudwatch/Errors/GetIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetIntegrationError&gt;&gt; GetIntegrationAsResult(GetIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7580,6 +10379,29 @@ catch (ApiException<ListIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integration.ListIntegrationsAsResult(new ListIntegrationsOperationRequest
+{
+    XAmzTarget = XAmzTargetListIntegrations.Logs20140328ListIntegrations,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7598,6 +10420,8 @@ catch (ApiException<ListIntegrationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListIntegrationsError](src/AmazonCloudwatch/Errors/ListIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListIntegrationsError&gt;&gt; ListIntegrationsAsResult(ListIntegrationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7648,6 +10472,29 @@ catch (ApiException<PutIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integration.PutIntegrationAsResult(new PutIntegrationOperationRequest
+{
+    XAmzTarget = XAmzTargetPutIntegration.Logs20140328PutIntegration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7666,6 +10513,8 @@ catch (ApiException<PutIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutIntegrationError](src/AmazonCloudwatch/Errors/PutIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutIntegrationError&gt;&gt; PutIntegrationAsResult(PutIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7720,6 +10569,30 @@ catch (ApiException<CreateLogAnomalyDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogAnomalyDetector.CreateLogAnomalyDetectorAsResult(
+    new CreateLogAnomalyDetectorOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchLogAnomalyDetectorApi.Logs20140328CreateLogAnomalyDetector,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7738,6 +10611,8 @@ catch (ApiException<CreateLogAnomalyDetectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateLogAnomalyDetectorError](src/AmazonCloudwatch/Errors/CreateLogAnomalyDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLogAnomalyDetectorError&gt;&gt; CreateLogAnomalyDetectorAsResult(CreateLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7788,6 +10663,30 @@ catch (ApiException<DeleteLogAnomalyDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogAnomalyDetector.DeleteLogAnomalyDetectorAsResult(
+    new DeleteLogAnomalyDetectorOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteLogAnomalyDetector.Logs20140328DeleteLogAnomalyDetector,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7806,6 +10705,8 @@ catch (ApiException<DeleteLogAnomalyDetectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteLogAnomalyDetectorError](src/AmazonCloudwatch/Errors/DeleteLogAnomalyDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLogAnomalyDetectorError&gt;&gt; DeleteLogAnomalyDetectorAsResult(DeleteLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7856,6 +10757,29 @@ catch (ApiException<GetLogAnomalyDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogAnomalyDetector.GetLogAnomalyDetectorAsResult(new GetLogAnomalyDetectorOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLogAnomalyDetector.Logs20140328GetLogAnomalyDetector,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7874,6 +10798,8 @@ catch (ApiException<GetLogAnomalyDetectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLogAnomalyDetectorError](src/AmazonCloudwatch/Errors/GetLogAnomalyDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLogAnomalyDetectorError&gt;&gt; GetLogAnomalyDetectorAsResult(GetLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7924,6 +10850,29 @@ catch (ApiException<ListLogAnomalyDetectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogAnomalyDetector.ListLogAnomalyDetectorsAsResult(new ListLogAnomalyDetectorsOperationRequest
+{
+    XAmzTarget = XAmzTargetListLogAnomalyDetectors.Logs20140328ListLogAnomalyDetectors,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7942,6 +10891,8 @@ catch (ApiException<ListLogAnomalyDetectorsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListLogAnomalyDetectorsError](src/AmazonCloudwatch/Errors/ListLogAnomalyDetectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLogAnomalyDetectorsError&gt;&gt; ListLogAnomalyDetectorsAsResult(ListLogAnomalyDetectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7992,6 +10943,30 @@ catch (ApiException<UpdateLogAnomalyDetectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogAnomalyDetector.UpdateLogAnomalyDetectorAsResult(
+    new UpdateLogAnomalyDetectorOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateLogAnomalyDetector.Logs20140328UpdateLogAnomalyDetector,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8010,6 +10985,8 @@ catch (ApiException<UpdateLogAnomalyDetectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateLogAnomalyDetectorError](src/AmazonCloudwatch/Errors/UpdateLogAnomalyDetectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateLogAnomalyDetectorError&gt;&gt; UpdateLogAnomalyDetectorAsResult(UpdateLogAnomalyDetectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8064,6 +11041,29 @@ catch (ApiException<CreateLogGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.CreateLogGroupAsResult(new CreateLogGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchLogGroupApi.Logs20140328CreateLogGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8082,6 +11082,8 @@ catch (ApiException<CreateLogGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateLogGroupError](src/AmazonCloudwatch/Errors/CreateLogGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLogGroupError&gt;&gt; CreateLogGroupAsResult(CreateLogGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8132,6 +11134,29 @@ catch (ApiException<DeleteLogGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.DeleteLogGroupAsResult(new DeleteLogGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLogGroup.Logs20140328DeleteLogGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8150,6 +11175,8 @@ catch (ApiException<DeleteLogGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteLogGroupError](src/AmazonCloudwatch/Errors/DeleteLogGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLogGroupError&gt;&gt; DeleteLogGroupAsResult(DeleteLogGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8200,6 +11227,29 @@ catch (ApiException<DescribeLogGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.DescribeLogGroupsAsResult(new DescribeLogGroupsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLogGroups.Logs20140328DescribeLogGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8218,6 +11268,8 @@ catch (ApiException<DescribeLogGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeLogGroupsError](src/AmazonCloudwatch/Errors/DescribeLogGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLogGroupsError&gt;&gt; DescribeLogGroupsAsResult(DescribeLogGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8268,6 +11320,29 @@ catch (ApiException<ListLogGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.ListLogGroupsAsResult(new ListLogGroupsOperationRequest
+{
+    XAmzTarget = XAmzTargetListLogGroups.Logs20140328ListLogGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8286,6 +11361,8 @@ catch (ApiException<ListLogGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListLogGroupsError](src/AmazonCloudwatch/Errors/ListLogGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLogGroupsError&gt;&gt; ListLogGroupsAsResult(ListLogGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8336,6 +11413,29 @@ catch (ApiException<ListLogGroupsForQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.ListLogGroupsForQueryAsResult(new ListLogGroupsForQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetListLogGroupsForQuery.Logs20140328ListLogGroupsForQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8354,6 +11454,8 @@ catch (ApiException<ListLogGroupsForQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListLogGroupsForQueryError](src/AmazonCloudwatch/Errors/ListLogGroupsForQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLogGroupsForQueryError&gt;&gt; ListLogGroupsForQueryAsResult(ListLogGroupsForQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8404,6 +11506,29 @@ catch (ApiException<TagLogGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.TagLogGroupAsResult(new TagLogGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetTagLogGroup.Logs20140328TagLogGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8422,6 +11547,8 @@ catch (ApiException<TagLogGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TagLogGroupError](src/AmazonCloudwatch/Errors/TagLogGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagLogGroupError&gt;&gt; TagLogGroupAsResult(TagLogGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8472,6 +11599,29 @@ catch (ApiException<UntagLogGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogGroupApi.UntagLogGroupAsResult(new UntagLogGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagLogGroup.Logs20140328UntagLogGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8490,6 +11640,8 @@ catch (ApiException<UntagLogGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UntagLogGroupError](src/AmazonCloudwatch/Errors/UntagLogGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagLogGroupError&gt;&gt; UntagLogGroupAsResult(UntagLogGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8544,6 +11696,29 @@ catch (ApiException<CreateLogPatternError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogPatternApi.CreateLogPatternAsResult(new CreateLogPatternOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchLogPatternApi.Ec2WindowsBarleyServiceCreateLogPattern,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8562,6 +11737,8 @@ catch (ApiException<CreateLogPatternError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateLogPatternError](src/AmazonCloudwatch/Errors/CreateLogPatternError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLogPatternError&gt;&gt; CreateLogPatternAsResult(CreateLogPatternOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8612,6 +11789,29 @@ catch (ApiException<DeleteLogPatternError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogPatternApi.DeleteLogPatternAsResult(new DeleteLogPatternOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLogPattern.Ec2WindowsBarleyServiceDeleteLogPattern,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8630,6 +11830,8 @@ catch (ApiException<DeleteLogPatternError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteLogPatternError](src/AmazonCloudwatch/Errors/DeleteLogPatternError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLogPatternError&gt;&gt; DeleteLogPatternAsResult(DeleteLogPatternOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8680,6 +11882,29 @@ catch (ApiException<DescribeLogPatternError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogPatternApi.DescribeLogPatternAsResult(new DescribeLogPatternOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLogPattern.Ec2WindowsBarleyServiceDescribeLogPattern,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8698,6 +11923,8 @@ catch (ApiException<DescribeLogPatternError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeLogPatternError](src/AmazonCloudwatch/Errors/DescribeLogPatternError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLogPatternError&gt;&gt; DescribeLogPatternAsResult(DescribeLogPatternOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8748,6 +11975,29 @@ catch (ApiException<ListLogPatternsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogPatternApi.ListLogPatternsAsResult(new ListLogPatternsOperationRequest
+{
+    XAmzTarget = XAmzTargetListLogPatterns.Ec2WindowsBarleyServiceListLogPatterns,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8766,6 +12016,8 @@ catch (ApiException<ListLogPatternsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListLogPatternsError](src/AmazonCloudwatch/Errors/ListLogPatternsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLogPatternsError&gt;&gt; ListLogPatternsAsResult(ListLogPatternsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8816,6 +12068,29 @@ catch (ApiException<UpdateLogPatternError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogPatternApi.UpdateLogPatternAsResult(new UpdateLogPatternOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateLogPattern.Ec2WindowsBarleyServiceUpdateLogPattern,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8834,6 +12109,8 @@ catch (ApiException<UpdateLogPatternError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateLogPatternError](src/AmazonCloudwatch/Errors/UpdateLogPatternError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateLogPatternError&gt;&gt; UpdateLogPatternAsResult(UpdateLogPatternOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8888,6 +12165,29 @@ catch (ApiException<CreateLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.CreateLogStreamAsResult(new CreateLogStreamOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchLogStreamApi.Logs20140328CreateLogStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8906,6 +12206,8 @@ catch (ApiException<CreateLogStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateLogStreamError](src/AmazonCloudwatch/Errors/CreateLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLogStreamError&gt;&gt; CreateLogStreamAsResult(CreateLogStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8956,6 +12258,29 @@ catch (ApiException<DeleteLogStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.DeleteLogStreamAsResult(new DeleteLogStreamOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLogStream.Logs20140328DeleteLogStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8974,6 +12299,8 @@ catch (ApiException<DeleteLogStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteLogStreamError](src/AmazonCloudwatch/Errors/DeleteLogStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLogStreamError&gt;&gt; DeleteLogStreamAsResult(DeleteLogStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9024,6 +12351,29 @@ catch (ApiException<DescribeLogStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LogStreamApi.DescribeLogStreamsAsResult(new DescribeLogStreamsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLogStreams.Logs20140328DescribeLogStreams,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9042,6 +12392,8 @@ catch (ApiException<DescribeLogStreamsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeLogStreamsError](src/AmazonCloudwatch/Errors/DescribeLogStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLogStreamsError&gt;&gt; DescribeLogStreamsAsResult(DescribeLogStreamsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9096,6 +12448,29 @@ catch (ApiException<CreateLookupTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LookupTableApi.CreateLookupTableAsResult(new CreateLookupTableOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchLookupTableApi.Logs20140328CreateLookupTable,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9114,6 +12489,8 @@ catch (ApiException<CreateLookupTableError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateLookupTableError](src/AmazonCloudwatch/Errors/CreateLookupTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLookupTableError&gt;&gt; CreateLookupTableAsResult(CreateLookupTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9164,6 +12541,29 @@ catch (ApiException<DeleteLookupTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LookupTableApi.DeleteLookupTableAsResult(new DeleteLookupTableOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLookupTable.Logs20140328DeleteLookupTable,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9182,6 +12582,8 @@ catch (ApiException<DeleteLookupTableError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteLookupTableError](src/AmazonCloudwatch/Errors/DeleteLookupTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLookupTableError&gt;&gt; DeleteLookupTableAsResult(DeleteLookupTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9232,6 +12634,29 @@ catch (ApiException<DescribeLookupTablesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LookupTableApi.DescribeLookupTablesAsResult(new DescribeLookupTablesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLookupTables.Logs20140328DescribeLookupTables,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9250,6 +12675,8 @@ catch (ApiException<DescribeLookupTablesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeLookupTablesError](src/AmazonCloudwatch/Errors/DescribeLookupTablesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLookupTablesError&gt;&gt; DescribeLookupTablesAsResult(DescribeLookupTablesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9300,6 +12727,29 @@ catch (ApiException<GetLookupTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LookupTableApi.GetLookupTableAsResult(new GetLookupTableOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLookupTable.Logs20140328GetLookupTable,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9318,6 +12768,8 @@ catch (ApiException<GetLookupTableError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLookupTableError](src/AmazonCloudwatch/Errors/GetLookupTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLookupTableError&gt;&gt; GetLookupTableAsResult(GetLookupTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9368,6 +12820,29 @@ catch (ApiException<UpdateLookupTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LookupTableApi.UpdateLookupTableAsResult(new UpdateLookupTableOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateLookupTable.Logs20140328UpdateLookupTable,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9386,6 +12861,8 @@ catch (ApiException<UpdateLookupTableError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateLookupTableError](src/AmazonCloudwatch/Errors/UpdateLookupTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateLookupTableError&gt;&gt; UpdateLookupTableAsResult(UpdateLookupTableOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9440,6 +12917,29 @@ catch (ApiException<DeleteMetricFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricFilterApi.DeleteMetricFilterAsResult(new DeleteMetricFilterOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchMetricFilterApi.Logs20140328DeleteMetricFilter,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9458,6 +12958,8 @@ catch (ApiException<DeleteMetricFilterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteMetricFilterError](src/AmazonCloudwatch/Errors/DeleteMetricFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteMetricFilterError&gt;&gt; DeleteMetricFilterAsResult(DeleteMetricFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9508,6 +13010,29 @@ catch (ApiException<DescribeMetricFiltersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricFilterApi.DescribeMetricFiltersAsResult(new DescribeMetricFiltersOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeMetricFilters.Logs20140328DescribeMetricFilters,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9526,6 +13051,8 @@ catch (ApiException<DescribeMetricFiltersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeMetricFiltersError](src/AmazonCloudwatch/Errors/DescribeMetricFiltersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetricFiltersError&gt;&gt; DescribeMetricFiltersAsResult(DescribeMetricFiltersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9576,6 +13103,29 @@ catch (ApiException<PutMetricFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricFilterApi.PutMetricFilterAsResult(new PutMetricFilterOperationRequest
+{
+    XAmzTarget = XAmzTargetPutMetricFilter.Logs20140328PutMetricFilter,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9594,6 +13144,8 @@ catch (ApiException<PutMetricFilterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutMetricFilterError](src/AmazonCloudwatch/Errors/PutMetricFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutMetricFilterError&gt;&gt; PutMetricFilterAsResult(PutMetricFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9644,6 +13196,29 @@ catch (ApiException<TestMetricFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricFilterApi.TestMetricFilterAsResult(new TestMetricFilterOperationRequest
+{
+    XAmzTarget = XAmzTargetTestMetricFilter.Logs20140328TestMetricFilter,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9662,6 +13237,8 @@ catch (ApiException<TestMetricFilterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TestMetricFilterError](src/AmazonCloudwatch/Errors/TestMetricFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TestMetricFilterError&gt;&gt; TestMetricFilterAsResult(TestMetricFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9716,6 +13293,29 @@ catch (ApiException<DeleteMetricStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricStream.DeleteMetricStreamAsResult(new DeleteMetricStreamRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchMetricStreamApi.GraniteServiceVersion20100801DeleteMetricStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9734,6 +13334,8 @@ catch (ApiException<DeleteMetricStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteMetricStreamError](src/AmazonCloudwatch/Errors/DeleteMetricStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteMetricStreamError&gt;&gt; DeleteMetricStreamAsResult(DeleteMetricStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9784,6 +13386,29 @@ catch (ApiException<GetMetricStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricStream.GetMetricStreamAsResult(new GetMetricStreamRequest
+{
+    XAmzTarget = XAmzTargetGetMetricStream.GraniteServiceVersion20100801GetMetricStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9802,6 +13427,8 @@ catch (ApiException<GetMetricStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetMetricStreamError](src/AmazonCloudwatch/Errors/GetMetricStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMetricStreamError&gt;&gt; GetMetricStreamAsResult(GetMetricStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9852,6 +13479,29 @@ catch (ApiException<ListMetricStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricStream.ListMetricStreamsAsResult(new ListMetricStreamsRequest
+{
+    XAmzTarget = XAmzTargetListMetricStreams.GraniteServiceVersion20100801ListMetricStreams,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9870,6 +13520,8 @@ catch (ApiException<ListMetricStreamsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListMetricStreamsError](src/AmazonCloudwatch/Errors/ListMetricStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListMetricStreamsError&gt;&gt; ListMetricStreamsAsResult(ListMetricStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9920,6 +13572,29 @@ catch (ApiException<PutMetricStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricStream.PutMetricStreamAsResult(new PutMetricStreamRequest
+{
+    XAmzTarget = XAmzTargetPutMetricStream.GraniteServiceVersion20100801PutMetricStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9938,6 +13613,8 @@ catch (ApiException<PutMetricStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutMetricStreamError](src/AmazonCloudwatch/Errors/PutMetricStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutMetricStreamError&gt;&gt; PutMetricStreamAsResult(PutMetricStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9988,6 +13665,29 @@ catch (ApiException<StartMetricStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricStream.StartMetricStreamsAsResult(new StartMetricStreamsRequest
+{
+    XAmzTarget = XAmzTargetStartMetricStreams.GraniteServiceVersion20100801StartMetricStreams,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10006,6 +13706,8 @@ catch (ApiException<StartMetricStreamsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartMetricStreamsError](src/AmazonCloudwatch/Errors/StartMetricStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetricStreamsError&gt;&gt; StartMetricStreamsAsResult(StartMetricStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10056,6 +13758,29 @@ catch (ApiException<StopMetricStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetricStream.StopMetricStreamsAsResult(new StopMetricStreamsRequest
+{
+    XAmzTarget = XAmzTargetStopMetricStreams.GraniteServiceVersion20100801StopMetricStreams,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10074,6 +13799,8 @@ catch (ApiException<StopMetricStreamsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StopMetricStreamsError](src/AmazonCloudwatch/Errors/StopMetricStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopMetricStreamsError&gt;&gt; StopMetricStreamsAsResult(StopMetricStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10129,6 +13856,33 @@ catch (ApiException<BatchCreateRumMetricDefinitionsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.BatchCreateRumMetricDefinitionsAsResult(new BatchCreateRumMetricDefinitionsRequest
+{
+    AppMonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchCreateRumMetricDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10147,6 +13901,8 @@ catch (ApiException<BatchCreateRumMetricDefinitionsApiError> ex)
 **OnSuccess**: <code>[BatchCreateRumMetricDefinitionsResponse](src/AmazonCloudwatch/Models/BatchCreateRumMetricDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[BatchCreateRumMetricDefinitionsApiError](src/AmazonCloudwatch/Errors/BatchCreateRumMetricDefinitionsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchCreateRumMetricDefinitionsResponse, BatchCreateRumMetricDefinitionsApiError&gt;&gt; BatchCreateRumMetricDefinitionsAsResult(BatchCreateRumMetricDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10200,6 +13956,35 @@ catch (ApiException<BatchDeleteRumMetricDefinitionsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.BatchDeleteRumMetricDefinitionsAsResult(new BatchDeleteRumMetricDefinitionsRequest
+{
+    AppMonitorName = "some example string",
+    Destination = "some example string",
+    MetricDefinitionIds = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteRumMetricDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10218,6 +14003,8 @@ catch (ApiException<BatchDeleteRumMetricDefinitionsApiError> ex)
 **OnSuccess**: <code>[BatchDeleteRumMetricDefinitionsResponse](src/AmazonCloudwatch/Models/BatchDeleteRumMetricDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteRumMetricDefinitionsApiError](src/AmazonCloudwatch/Errors/BatchDeleteRumMetricDefinitionsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteRumMetricDefinitionsResponse, BatchDeleteRumMetricDefinitionsApiError&gt;&gt; BatchDeleteRumMetricDefinitionsAsResult(BatchDeleteRumMetricDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10270,6 +14057,34 @@ catch (ApiException<BatchGetRumMetricDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.BatchGetRumMetricDefinitionsAsResult(new BatchGetRumMetricDefinitionsRequest
+{
+    AppMonitorName = "some example string",
+    Destination = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRumMetricDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10288,6 +14103,8 @@ catch (ApiException<BatchGetRumMetricDefinitionsError> ex)
 **OnSuccess**: <code>[BatchGetRumMetricDefinitionsResponse](src/AmazonCloudwatch/Models/BatchGetRumMetricDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[BatchGetRumMetricDefinitionsError](src/AmazonCloudwatch/Errors/BatchGetRumMetricDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRumMetricDefinitionsResponse, BatchGetRumMetricDefinitionsError&gt;&gt; BatchGetRumMetricDefinitionsAsResult(BatchGetRumMetricDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10338,6 +14155,29 @@ catch (ApiException<GetMetricData2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetMetricData2AsResult(new GetMetricData2Request
+{
+    XAmzTarget = XAmzTargetGetMetricData.GraniteServiceVersion20100801GetMetricData,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10356,6 +14196,8 @@ catch (ApiException<GetMetricData2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetMetricData2Error](src/AmazonCloudwatch/Errors/GetMetricData2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMetricData2Error&gt;&gt; GetMetricData2AsResult(GetMetricData2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10406,6 +14248,29 @@ catch (ApiException<GetMetricStatistics2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetMetricStatistics2AsResult(new GetMetricStatistics2Request
+{
+    XAmzTarget = XAmzTargetGetMetricStatistics.GraniteServiceVersion20100801GetMetricStatistics,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10424,6 +14289,8 @@ catch (ApiException<GetMetricStatistics2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetMetricStatistics2Error](src/AmazonCloudwatch/Errors/GetMetricStatistics2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMetricStatistics2Error&gt;&gt; GetMetricStatistics2AsResult(GetMetricStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10474,6 +14341,29 @@ catch (ApiException<ListMetricsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.ListMetricsAsResult(new ListMetricsRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchMetricsApi.GraniteServiceVersion20100801ListMetrics,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10492,6 +14382,8 @@ catch (ApiException<ListMetricsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListMetricsError](src/AmazonCloudwatch/Errors/ListMetricsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListMetricsError&gt;&gt; ListMetricsAsResult(ListMetricsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10542,6 +14434,29 @@ catch (ApiException<PutMetricData2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.PutMetricData2AsResult(new PutMetricData2Request
+{
+    XAmzTarget = XAmzTargetPutMetricData.GraniteServiceVersion20100801PutMetricData,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10560,6 +14475,8 @@ catch (ApiException<PutMetricData2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutMetricData2Error](src/AmazonCloudwatch/Errors/PutMetricData2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutMetricData2Error&gt;&gt; PutMetricData2AsResult(PutMetricData2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10611,6 +14528,33 @@ catch (ApiException<UpdateRumMetricDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.UpdateRumMetricDefinitionAsResult(new UpdateRumMetricDefinitionRequest
+{
+    AppMonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10629,6 +14573,8 @@ catch (ApiException<UpdateRumMetricDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateRumMetricDefinitionError](src/AmazonCloudwatch/Errors/UpdateRumMetricDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateRumMetricDefinitionError&gt;&gt; UpdateRumMetricDefinitionAsResult(UpdateRumMetricDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10685,6 +14631,34 @@ catch (ApiException<DeleteRumMetricsDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metricsdestination.DeleteRumMetricsDestinationAsResult(new DeleteRumMetricsDestinationRequest
+{
+    AppMonitorName = "some example string",
+    Destination = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10703,6 +14677,8 @@ catch (ApiException<DeleteRumMetricsDestinationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteRumMetricsDestinationError](src/AmazonCloudwatch/Errors/DeleteRumMetricsDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteRumMetricsDestinationError&gt;&gt; DeleteRumMetricsDestinationAsResult(DeleteRumMetricsDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10754,6 +14730,33 @@ catch (ApiException<ListRumMetricsDestinationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metricsdestination.ListRumMetricsDestinationsAsResult(new ListRumMetricsDestinationsRequest
+{
+    AppMonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRumMetricsDestinationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10772,6 +14775,8 @@ catch (ApiException<ListRumMetricsDestinationsError> ex)
 **OnSuccess**: <code>[ListRumMetricsDestinationsResponse](src/AmazonCloudwatch/Models/ListRumMetricsDestinationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListRumMetricsDestinationsError](src/AmazonCloudwatch/Errors/ListRumMetricsDestinationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRumMetricsDestinationsResponse, ListRumMetricsDestinationsError&gt;&gt; ListRumMetricsDestinationsAsResult(ListRumMetricsDestinationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10823,6 +14828,33 @@ catch (ApiException<PutRumMetricsDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metricsdestination.PutRumMetricsDestinationAsResult(new PutRumMetricsDestinationRequest
+{
+    AppMonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10841,6 +14873,8 @@ catch (ApiException<PutRumMetricsDestinationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutRumMetricsDestinationError](src/AmazonCloudwatch/Errors/PutRumMetricsDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutRumMetricsDestinationError&gt;&gt; PutRumMetricsDestinationAsResult(PutRumMetricsDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10893,6 +14927,30 @@ catch (ApiException<CreateMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitors.CreateMonitorAsResult(new CreateMonitorRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMonitorOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10911,6 +14969,8 @@ catch (ApiException<CreateMonitorError> ex)
 **OnSuccess**: <code>[CreateMonitorOutput](src/AmazonCloudwatch/Models/CreateMonitorOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateMonitorError](src/AmazonCloudwatch/Errors/CreateMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMonitorOutput, CreateMonitorError&gt;&gt; CreateMonitorAsResult(CreateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10962,6 +15022,33 @@ catch (ApiException<DeleteMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitors.DeleteMonitorAsResult(new DeleteMonitorRequest
+{
+    MonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10980,6 +15067,8 @@ catch (ApiException<DeleteMonitorError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteMonitorError](src/AmazonCloudwatch/Errors/DeleteMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteMonitorError&gt;&gt; DeleteMonitorAsResult(DeleteMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11028,6 +15117,30 @@ catch (ApiException<GetMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitors.GetMonitorAsResult(new GetMonitorRequest { MonitorName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMonitorOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11046,6 +15159,8 @@ catch (ApiException<GetMonitorError> ex)
 **OnSuccess**: <code>[GetMonitorOutput](src/AmazonCloudwatch/Models/GetMonitorOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetMonitorError](src/AmazonCloudwatch/Errors/GetMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMonitorOutput, GetMonitorError&gt;&gt; GetMonitorAsResult(GetMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11094,6 +15209,30 @@ catch (ApiException<ListMonitorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitors.ListMonitorsAsResult(new ListMonitorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMonitorsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11112,6 +15251,8 @@ catch (ApiException<ListMonitorsError> ex)
 **OnSuccess**: <code>[ListMonitorsOutput](src/AmazonCloudwatch/Models/ListMonitorsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListMonitorsError](src/AmazonCloudwatch/Errors/ListMonitorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMonitorsOutput, ListMonitorsError&gt;&gt; ListMonitorsAsResult(ListMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11163,6 +15304,33 @@ catch (ApiException<UpdateMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitors.UpdateMonitorAsResult(new UpdateMonitorRequest
+{
+    MonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateMonitorOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11181,6 +15349,8 @@ catch (ApiException<UpdateMonitorError> ex)
 **OnSuccess**: <code>[UpdateMonitorOutput](src/AmazonCloudwatch/Models/UpdateMonitorOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateMonitorError](src/AmazonCloudwatch/Errors/UpdateMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateMonitorOutput, UpdateMonitorError&gt;&gt; UpdateMonitorAsResult(UpdateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11232,6 +15402,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OTelEnrichment.GetOTelEnrichmentAsResult(new GetOTelEnrichmentRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchOTelEnrichmentApi.GraniteServiceVersion20100801GetOTelEnrichment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11250,6 +15440,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; GetOTelEnrichmentAsResult(GetOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11300,6 +15492,29 @@ catch (ApiException<StartOTelEnrichmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OTelEnrichment.StartOTelEnrichmentAsResult(new StartOTelEnrichmentRequest
+{
+    XAmzTarget = XAmzTargetStartOTelEnrichment.GraniteServiceVersion20100801StartOTelEnrichment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11318,6 +15533,8 @@ catch (ApiException<StartOTelEnrichmentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartOTelEnrichmentError](src/AmazonCloudwatch/Errors/StartOTelEnrichmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartOTelEnrichmentError&gt;&gt; StartOTelEnrichmentAsResult(StartOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11365,6 +15582,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OTelEnrichment.StopOTelEnrichmentAsResult(new StopOTelEnrichmentRequest
+{
+    XAmzTarget = XAmzTargetStopOTelEnrichment.GraniteServiceVersion20100801StopOTelEnrichment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11383,6 +15620,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonCloudwatch/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; StopOTelEnrichmentAsResult(StopOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11433,6 +15672,29 @@ catch (ApiException<UpdateOTelEnrichmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OTelEnrichment.UpdateOTelEnrichmentAsResult(new UpdateOTelEnrichmentRequest
+{
+    XAmzTarget = XAmzTargetUpdateOTelEnrichment.GraniteServiceVersion20100801UpdateOTelEnrichment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11451,6 +15713,8 @@ catch (ApiException<UpdateOTelEnrichmentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateOTelEnrichmentError](src/AmazonCloudwatch/Errors/UpdateOTelEnrichmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateOTelEnrichmentError&gt;&gt; UpdateOTelEnrichmentAsResult(UpdateOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11505,6 +15769,29 @@ catch (ApiException<AssociateKmsKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateKmsKeyAsResult(new AssociateKmsKeyOperationRequest
+{
+    XAmzTarget = XAmzTargetAssociateKmsKey.Logs20140328AssociateKmsKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11523,6 +15810,8 @@ catch (ApiException<AssociateKmsKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[AssociateKmsKeyError](src/AmazonCloudwatch/Errors/AssociateKmsKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateKmsKeyError&gt;&gt; AssociateKmsKeyAsResult(AssociateKmsKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11574,6 +15863,33 @@ catch (ApiException<AssociateResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateResourceAsResult(new AssociateResourceRequest
+{
+    GroupIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11592,6 +15908,8 @@ catch (ApiException<AssociateResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[AssociateResourceError](src/AmazonCloudwatch/Errors/AssociateResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateResourceError&gt;&gt; AssociateResourceAsResult(AssociateResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11641,6 +15959,31 @@ catch (ApiException<BatchDeleteInstrumentationConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchDeleteInstrumentationConfigurationsAsResult(
+    new BatchDeleteInstrumentationConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteInstrumentationConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11659,6 +16002,8 @@ catch (ApiException<BatchDeleteInstrumentationConfigurationsError> ex)
 **OnSuccess**: <code>[BatchDeleteInstrumentationConfigurationsResponse](src/AmazonCloudwatch/Models/BatchDeleteInstrumentationConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteInstrumentationConfigurationsError](src/AmazonCloudwatch/Errors/BatchDeleteInstrumentationConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteInstrumentationConfigurationsResponse, BatchDeleteInstrumentationConfigurationsError&gt;&gt; BatchDeleteInstrumentationConfigurationsAsResult(BatchDeleteInstrumentationConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11708,6 +16053,31 @@ catch (ApiException<BatchGetServiceLevelObjectiveBudgetReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetServiceLevelObjectiveBudgetReportAsResult(
+    new BatchGetServiceLevelObjectiveBudgetReportRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetServiceLevelObjectiveBudgetReportOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11726,6 +16096,8 @@ catch (ApiException<BatchGetServiceLevelObjectiveBudgetReportError> ex)
 **OnSuccess**: <code>[BatchGetServiceLevelObjectiveBudgetReportOutput](src/AmazonCloudwatch/Models/BatchGetServiceLevelObjectiveBudgetReportOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[BatchGetServiceLevelObjectiveBudgetReportError](src/AmazonCloudwatch/Errors/BatchGetServiceLevelObjectiveBudgetReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetServiceLevelObjectiveBudgetReportOutput, BatchGetServiceLevelObjectiveBudgetReportError&gt;&gt; BatchGetServiceLevelObjectiveBudgetReportAsResult(BatchGetServiceLevelObjectiveBudgetReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11774,6 +16146,30 @@ catch (ApiException<BatchUpdateExclusionWindowsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchUpdateExclusionWindowsAsResult(new BatchUpdateExclusionWindowsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchUpdateExclusionWindowsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11792,6 +16188,8 @@ catch (ApiException<BatchUpdateExclusionWindowsApiError> ex)
 **OnSuccess**: <code>[BatchUpdateExclusionWindowsOutput](src/AmazonCloudwatch/Models/BatchUpdateExclusionWindowsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[BatchUpdateExclusionWindowsApiError](src/AmazonCloudwatch/Errors/BatchUpdateExclusionWindowsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchUpdateExclusionWindowsOutput, BatchUpdateExclusionWindowsApiError&gt;&gt; BatchUpdateExclusionWindowsAsResult(BatchUpdateExclusionWindowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11841,6 +16239,31 @@ catch (ApiException<CreateInstrumentationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateInstrumentationConfigurationAsResult(
+    new CreateInstrumentationConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateInstrumentationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11859,6 +16282,8 @@ catch (ApiException<CreateInstrumentationConfigurationError> ex)
 **OnSuccess**: <code>[CreateInstrumentationConfigurationResponse](src/AmazonCloudwatch/Models/CreateInstrumentationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateInstrumentationConfigurationError](src/AmazonCloudwatch/Errors/CreateInstrumentationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateInstrumentationConfigurationResponse, CreateInstrumentationConfigurationError&gt;&gt; CreateInstrumentationConfigurationAsResult(CreateInstrumentationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11907,6 +16332,30 @@ catch (ApiException<CreateLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateLinkAsResult(new CreateLinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLinkOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11925,6 +16374,8 @@ catch (ApiException<CreateLinkError> ex)
 **OnSuccess**: <code>[CreateLinkOutput](src/AmazonCloudwatch/Models/CreateLinkOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateLinkError](src/AmazonCloudwatch/Errors/CreateLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLinkOutput, CreateLinkError&gt;&gt; CreateLinkAsResult(CreateLinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11973,6 +16424,30 @@ catch (ApiException<CreateSinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateSinkAsResult(new CreateSinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSinkOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11991,6 +16466,8 @@ catch (ApiException<CreateSinkError> ex)
 **OnSuccess**: <code>[CreateSinkOutput](src/AmazonCloudwatch/Models/CreateSinkOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateSinkError](src/AmazonCloudwatch/Errors/CreateSinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSinkOutput, CreateSinkError&gt;&gt; CreateSinkAsResult(CreateSinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12039,6 +16516,30 @@ catch (ApiException<DeleteGroupingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteGroupingConfigurationAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -12047,6 +16548,8 @@ catch (ApiException<DeleteGroupingConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteGroupingConfigurationError](src/AmazonCloudwatch/Errors/DeleteGroupingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteGroupingConfigurationError&gt;&gt; DeleteGroupingConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12096,6 +16599,31 @@ catch (ApiException<DeleteInstrumentationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteInstrumentationConfigurationAsResult(
+    new DeleteInstrumentationConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteInstrumentationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12114,6 +16642,8 @@ catch (ApiException<DeleteInstrumentationConfigurationError> ex)
 **OnSuccess**: <code>[DeleteInstrumentationConfigurationResponse](src/AmazonCloudwatch/Models/DeleteInstrumentationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteInstrumentationConfigurationError](src/AmazonCloudwatch/Errors/DeleteInstrumentationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteInstrumentationConfigurationResponse, DeleteInstrumentationConfigurationError&gt;&gt; DeleteInstrumentationConfigurationAsResult(DeleteInstrumentationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12162,6 +16692,30 @@ catch (ApiException<DeleteLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteLinkAsResult(new DeleteLinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12180,6 +16734,8 @@ catch (ApiException<DeleteLinkError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteLinkError](src/AmazonCloudwatch/Errors/DeleteLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLinkError&gt;&gt; DeleteLinkAsResult(DeleteLinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12230,6 +16786,29 @@ catch (ApiException<DeleteRetentionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteRetentionPolicyAsResult(new DeleteRetentionPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteRetentionPolicy.Logs20140328DeleteRetentionPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12248,6 +16827,8 @@ catch (ApiException<DeleteRetentionPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteRetentionPolicyError](src/AmazonCloudwatch/Errors/DeleteRetentionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRetentionPolicyError&gt;&gt; DeleteRetentionPolicyAsResult(DeleteRetentionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12296,6 +16877,30 @@ catch (ApiException<DeleteSinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteSinkAsResult(new DeleteSinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12314,6 +16919,8 @@ catch (ApiException<DeleteSinkError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteSinkError](src/AmazonCloudwatch/Errors/DeleteSinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteSinkError&gt;&gt; DeleteSinkAsResult(DeleteSinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12362,6 +16969,30 @@ catch (ApiException<DescribeCanaries2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeCanaries2AsResult(new DescribeCanaries2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCanariesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12380,6 +17011,8 @@ catch (ApiException<DescribeCanaries2Error> ex)
 **OnSuccess**: <code>[DescribeCanariesResponse](src/AmazonCloudwatch/Models/DescribeCanariesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeCanaries2Error](src/AmazonCloudwatch/Errors/DescribeCanaries2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCanariesResponse, DescribeCanaries2Error&gt;&gt; DescribeCanaries2AsResult(DescribeCanaries2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12428,6 +17061,30 @@ catch (ApiException<DescribeCanariesLastRun2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeCanariesLastRun2AsResult(new DescribeCanariesLastRun2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCanariesLastRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12446,6 +17103,8 @@ catch (ApiException<DescribeCanariesLastRun2Error> ex)
 **OnSuccess**: <code>[DescribeCanariesLastRunResponse](src/AmazonCloudwatch/Models/DescribeCanariesLastRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeCanariesLastRun2Error](src/AmazonCloudwatch/Errors/DescribeCanariesLastRun2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCanariesLastRunResponse, DescribeCanariesLastRun2Error&gt;&gt; DescribeCanariesLastRun2AsResult(DescribeCanariesLastRun2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12496,6 +17155,30 @@ catch (ApiException<DescribeComponentConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeComponentConfigurationAsResult(
+    new DescribeComponentConfigurationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeComponentConfiguration.Ec2WindowsBarleyServiceDescribeComponentConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12514,6 +17197,8 @@ catch (ApiException<DescribeComponentConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeComponentConfigurationError](src/AmazonCloudwatch/Errors/DescribeComponentConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeComponentConfigurationError&gt;&gt; DescribeComponentConfigurationAsResult(DescribeComponentConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12565,6 +17250,30 @@ catch (ApiException<DescribeComponentConfigurationRecommendationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeComponentConfigurationRecommendationAsResult(
+    new DescribeComponentConfigurationRecommendationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeComponentConfigurationRecommendation.Ec2WindowsBarleyServiceDescribeComponentConfigurationRecommendation,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12583,6 +17292,8 @@ catch (ApiException<DescribeComponentConfigurationRecommendationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeComponentConfigurationRecommendationError](src/AmazonCloudwatch/Errors/DescribeComponentConfigurationRecommendationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeComponentConfigurationRecommendationError&gt;&gt; DescribeComponentConfigurationRecommendationAsResult(DescribeComponentConfigurationRecommendationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12633,6 +17344,30 @@ catch (ApiException<DescribeConfigurationTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeConfigurationTemplatesAsResult(
+    new DescribeConfigurationTemplatesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeConfigurationTemplates.Logs20140328DescribeConfigurationTemplates,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12651,6 +17386,8 @@ catch (ApiException<DescribeConfigurationTemplatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeConfigurationTemplatesError](src/AmazonCloudwatch/Errors/DescribeConfigurationTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeConfigurationTemplatesError&gt;&gt; DescribeConfigurationTemplatesAsResult(DescribeConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12701,6 +17438,29 @@ catch (ApiException<DescribeFieldIndexesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeFieldIndexesAsResult(new DescribeFieldIndexesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeFieldIndexes.Logs20140328DescribeFieldIndexes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12719,6 +17479,8 @@ catch (ApiException<DescribeFieldIndexesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeFieldIndexesError](src/AmazonCloudwatch/Errors/DescribeFieldIndexesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFieldIndexesError&gt;&gt; DescribeFieldIndexesAsResult(DescribeFieldIndexesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12769,6 +17531,29 @@ catch (ApiException<DescribeImportTaskBatchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeImportTaskBatchesAsResult(new DescribeImportTaskBatchesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeImportTaskBatches.Logs20140328DescribeImportTaskBatches,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12787,6 +17572,8 @@ catch (ApiException<DescribeImportTaskBatchesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeImportTaskBatchesError](src/AmazonCloudwatch/Errors/DescribeImportTaskBatchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeImportTaskBatchesError&gt;&gt; DescribeImportTaskBatchesAsResult(DescribeImportTaskBatchesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12837,6 +17624,29 @@ catch (ApiException<DescribeObservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeObservationAsResult(new DescribeObservationOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeObservation.Ec2WindowsBarleyServiceDescribeObservation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12855,6 +17665,8 @@ catch (ApiException<DescribeObservationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeObservationError](src/AmazonCloudwatch/Errors/DescribeObservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeObservationError&gt;&gt; DescribeObservationAsResult(DescribeObservationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12905,6 +17717,29 @@ catch (ApiException<DescribeProblemObservationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeProblemObservationsAsResult(new DescribeProblemObservationsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeProblemObservations.Ec2WindowsBarleyServiceDescribeProblemObservations,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12923,6 +17758,8 @@ catch (ApiException<DescribeProblemObservationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeProblemObservationsError](src/AmazonCloudwatch/Errors/DescribeProblemObservationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeProblemObservationsError&gt;&gt; DescribeProblemObservationsAsResult(DescribeProblemObservationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12971,6 +17808,30 @@ catch (ApiException<DescribeRuntimeVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeRuntimeVersionsAsResult(new DescribeRuntimeVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeRuntimeVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12989,6 +17850,8 @@ catch (ApiException<DescribeRuntimeVersionsError> ex)
 **OnSuccess**: <code>[DescribeRuntimeVersionsResponse](src/AmazonCloudwatch/Models/DescribeRuntimeVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeRuntimeVersionsError](src/AmazonCloudwatch/Errors/DescribeRuntimeVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeRuntimeVersionsResponse, DescribeRuntimeVersionsError&gt;&gt; DescribeRuntimeVersionsAsResult(DescribeRuntimeVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13039,6 +17902,29 @@ catch (ApiException<DisassociateKmsKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateKmsKeyAsResult(new DisassociateKmsKeyOperationRequest
+{
+    XAmzTarget = XAmzTargetDisassociateKmsKey.Logs20140328DisassociateKmsKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13057,6 +17943,8 @@ catch (ApiException<DisassociateKmsKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DisassociateKmsKeyError](src/AmazonCloudwatch/Errors/DisassociateKmsKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateKmsKeyError&gt;&gt; DisassociateKmsKeyAsResult(DisassociateKmsKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13108,6 +17996,33 @@ catch (ApiException<DisassociateResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateResourceAsResult(new DisassociateResourceRequest
+{
+    GroupIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13126,6 +18041,8 @@ catch (ApiException<DisassociateResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DisassociateResourceError](src/AmazonCloudwatch/Errors/DisassociateResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateResourceError&gt;&gt; DisassociateResourceAsResult(DisassociateResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13176,6 +18093,29 @@ catch (ApiException<FilterLogEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.FilterLogEventsAsResult(new FilterLogEventsOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchOperationsApi.Logs20140328FilterLogEvents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13194,6 +18134,8 @@ catch (ApiException<FilterLogEventsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[FilterLogEventsError](src/AmazonCloudwatch/Errors/FilterLogEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, FilterLogEventsError&gt;&gt; FilterLogEventsAsResult(FilterLogEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13245,6 +18187,33 @@ catch (ApiException<GetAppMonitorDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAppMonitorDataAsResult(new GetAppMonitorDataRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAppMonitorDataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13263,6 +18232,8 @@ catch (ApiException<GetAppMonitorDataError> ex)
 **OnSuccess**: <code>[GetAppMonitorDataResponse](src/AmazonCloudwatch/Models/GetAppMonitorDataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetAppMonitorDataError](src/AmazonCloudwatch/Errors/GetAppMonitorDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAppMonitorDataResponse, GetAppMonitorDataError&gt;&gt; GetAppMonitorDataAsResult(GetAppMonitorDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13311,6 +18282,30 @@ catch (ApiException<GetCanaryRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCanaryRunsAsResult(new GetCanaryRunsRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCanaryRunsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13329,6 +18324,8 @@ catch (ApiException<GetCanaryRunsError> ex)
 **OnSuccess**: <code>[GetCanaryRunsResponse](src/AmazonCloudwatch/Models/GetCanaryRunsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetCanaryRunsError](src/AmazonCloudwatch/Errors/GetCanaryRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCanaryRunsResponse, GetCanaryRunsError&gt;&gt; GetCanaryRunsAsResult(GetCanaryRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13381,6 +18378,34 @@ catch (ApiException<GetHealthEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetHealthEventAsResult(new GetHealthEventRequest
+{
+    MonitorName = "some example string",
+    EventId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetHealthEventOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13399,6 +18424,8 @@ catch (ApiException<GetHealthEventError> ex)
 **OnSuccess**: <code>[GetHealthEventOutput](src/AmazonCloudwatch/Models/GetHealthEventOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetHealthEventError](src/AmazonCloudwatch/Errors/GetHealthEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetHealthEventOutput, GetHealthEventError&gt;&gt; GetHealthEventAsResult(GetHealthEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13448,6 +18475,31 @@ catch (ApiException<GetInstrumentationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetInstrumentationConfigurationAsResult(
+    new GetInstrumentationConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInstrumentationConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13466,6 +18518,8 @@ catch (ApiException<GetInstrumentationConfigurationError> ex)
 **OnSuccess**: <code>[GetInstrumentationConfigurationResponse](src/AmazonCloudwatch/Models/GetInstrumentationConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetInstrumentationConfigurationError](src/AmazonCloudwatch/Errors/GetInstrumentationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInstrumentationConfigurationResponse, GetInstrumentationConfigurationError&gt;&gt; GetInstrumentationConfigurationAsResult(GetInstrumentationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13515,6 +18569,31 @@ catch (ApiException<GetInstrumentationConfigurationStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetInstrumentationConfigurationStatusAsResult(
+    new GetInstrumentationConfigurationStatusOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInstrumentationConfigurationStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13533,6 +18612,8 @@ catch (ApiException<GetInstrumentationConfigurationStatusError> ex)
 **OnSuccess**: <code>[GetInstrumentationConfigurationStatusResponse](src/AmazonCloudwatch/Models/GetInstrumentationConfigurationStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetInstrumentationConfigurationStatusError](src/AmazonCloudwatch/Errors/GetInstrumentationConfigurationStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInstrumentationConfigurationStatusResponse, GetInstrumentationConfigurationStatusError&gt;&gt; GetInstrumentationConfigurationStatusAsResult(GetInstrumentationConfigurationStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13584,6 +18665,33 @@ catch (ApiException<GetInternetEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetInternetEventAsResult(new GetInternetEventRequest
+{
+    EventId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInternetEventOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13602,6 +18710,8 @@ catch (ApiException<GetInternetEventError> ex)
 **OnSuccess**: <code>[GetInternetEventOutput](src/AmazonCloudwatch/Models/GetInternetEventOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetInternetEventError](src/AmazonCloudwatch/Errors/GetInternetEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInternetEventOutput, GetInternetEventError&gt;&gt; GetInternetEventAsResult(GetInternetEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13650,6 +18760,30 @@ catch (ApiException<GetLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLinkAsResult(new GetLinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLinkOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13668,6 +18802,8 @@ catch (ApiException<GetLinkError> ex)
 **OnSuccess**: <code>[GetLinkOutput](src/AmazonCloudwatch/Models/GetLinkOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLinkError](src/AmazonCloudwatch/Errors/GetLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLinkOutput, GetLinkError&gt;&gt; GetLinkAsResult(GetLinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13718,6 +18854,29 @@ catch (ApiException<GetLogEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLogEventsAsResult(new GetLogEventsOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLogEvents.Logs20140328GetLogEvents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13736,6 +18895,8 @@ catch (ApiException<GetLogEventsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLogEventsError](src/AmazonCloudwatch/Errors/GetLogEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLogEventsError&gt;&gt; GetLogEventsAsResult(GetLogEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13786,6 +18947,29 @@ catch (ApiException<GetLogFieldsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLogFieldsAsResult(new GetLogFieldsOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLogFields.Logs20140328GetLogFields,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13804,6 +18988,8 @@ catch (ApiException<GetLogFieldsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLogFieldsError](src/AmazonCloudwatch/Errors/GetLogFieldsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLogFieldsError&gt;&gt; GetLogFieldsAsResult(GetLogFieldsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13854,6 +19040,29 @@ catch (ApiException<GetLogGroupFieldsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLogGroupFieldsAsResult(new GetLogGroupFieldsOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLogGroupFields.Logs20140328GetLogGroupFields,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13872,6 +19081,8 @@ catch (ApiException<GetLogGroupFieldsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLogGroupFieldsError](src/AmazonCloudwatch/Errors/GetLogGroupFieldsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLogGroupFieldsError&gt;&gt; GetLogGroupFieldsAsResult(GetLogGroupFieldsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13922,6 +19133,29 @@ catch (ApiException<GetLogObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLogObjectAsResult(new GetLogObjectOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLogObject.Logs20140328GetLogObject,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13940,6 +19174,8 @@ catch (ApiException<GetLogObjectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLogObjectError](src/AmazonCloudwatch/Errors/GetLogObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLogObjectError&gt;&gt; GetLogObjectAsResult(GetLogObjectOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13990,6 +19226,29 @@ catch (ApiException<GetLogRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLogRecordAsResult(new GetLogRecordOperationRequest
+{
+    XAmzTarget = XAmzTargetGetLogRecord.Logs20140328GetLogRecord,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14008,6 +19267,8 @@ catch (ApiException<GetLogRecordError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetLogRecordError](src/AmazonCloudwatch/Errors/GetLogRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetLogRecordError&gt;&gt; GetLogRecordAsResult(GetLogRecordOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14058,6 +19319,29 @@ catch (ApiException<GetQueryResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryResultsAsResult(new GetQueryResultsOperationRequest
+{
+    XAmzTarget = XAmzTargetGetQueryResults.Logs20140328GetQueryResults,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14076,6 +19360,8 @@ catch (ApiException<GetQueryResultsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetQueryResultsError](src/AmazonCloudwatch/Errors/GetQueryResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetQueryResultsError&gt;&gt; GetQueryResultsAsResult(GetQueryResultsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14129,6 +19415,35 @@ catch (ApiException<GetQueryResultsAmazonCloudWatchOperationsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryResultsAmazonCloudWatchOperationsApiAsResult(
+    new GetQueryResultsAmazonCloudWatchOperationsApiRequest
+    {
+        MonitorName = "some example string",
+        QueryId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetQueryResultsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14147,6 +19462,8 @@ catch (ApiException<GetQueryResultsAmazonCloudWatchOperationsApiError> ex)
 **OnSuccess**: <code>[GetQueryResultsOutput](src/AmazonCloudwatch/Models/GetQueryResultsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetQueryResultsAmazonCloudWatchOperationsApiError](src/AmazonCloudwatch/Errors/GetQueryResultsAmazonCloudWatchOperationsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetQueryResultsOutput, GetQueryResultsAmazonCloudWatchOperationsApiError&gt;&gt; GetQueryResultsAmazonCloudWatchOperationsApiAsResult(GetQueryResultsAmazonCloudWatchOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14199,6 +19516,34 @@ catch (ApiException<GetQueryStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryStatusAsResult(new GetQueryStatusRequest
+{
+    MonitorName = "some example string",
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetQueryStatusOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14217,6 +19562,8 @@ catch (ApiException<GetQueryStatusError> ex)
 **OnSuccess**: <code>[GetQueryStatusOutput](src/AmazonCloudwatch/Models/GetQueryStatusOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetQueryStatusError](src/AmazonCloudwatch/Errors/GetQueryStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetQueryStatusOutput, GetQueryStatusError&gt;&gt; GetQueryStatusAsResult(GetQueryStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14267,6 +19614,29 @@ catch (ApiException<GetScheduledQueryHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetScheduledQueryHistoryAsResult(new GetScheduledQueryHistoryOperationRequest
+{
+    XAmzTarget = XAmzTargetGetScheduledQueryHistory.Logs20140328GetScheduledQueryHistory,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14285,6 +19655,8 @@ catch (ApiException<GetScheduledQueryHistoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetScheduledQueryHistoryError](src/AmazonCloudwatch/Errors/GetScheduledQueryHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetScheduledQueryHistoryError&gt;&gt; GetScheduledQueryHistoryAsResult(GetScheduledQueryHistoryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14337,6 +19709,34 @@ catch (ApiException<GetServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetServiceAsResult(new GetServiceRequest
+{
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetServiceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14355,6 +19755,8 @@ catch (ApiException<GetServiceError> ex)
 **OnSuccess**: <code>[GetServiceOutput](src/AmazonCloudwatch/Models/GetServiceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetServiceError](src/AmazonCloudwatch/Errors/GetServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetServiceOutput, GetServiceError&gt;&gt; GetServiceAsResult(GetServiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14403,6 +19805,30 @@ catch (ApiException<GetSinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSinkAsResult(new GetSinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSinkOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14421,6 +19847,8 @@ catch (ApiException<GetSinkError> ex)
 **OnSuccess**: <code>[GetSinkOutput](src/AmazonCloudwatch/Models/GetSinkOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetSinkError](src/AmazonCloudwatch/Errors/GetSinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSinkOutput, GetSinkError&gt;&gt; GetSinkAsResult(GetSinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14469,6 +19897,30 @@ catch (ApiException<GetSinkPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSinkPolicyAsResult(new GetSinkPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSinkPolicyOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14487,6 +19939,8 @@ catch (ApiException<GetSinkPolicyError> ex)
 **OnSuccess**: <code>[GetSinkPolicyOutput](src/AmazonCloudwatch/Models/GetSinkPolicyOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetSinkPolicyError](src/AmazonCloudwatch/Errors/GetSinkPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSinkPolicyOutput, GetSinkPolicyError&gt;&gt; GetSinkPolicyAsResult(GetSinkPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14537,6 +19991,29 @@ catch (ApiException<GetStorageTierPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetStorageTierPolicyAsResult(new GetStorageTierPolicyRequest
+{
+    XAmzTarget = XAmzTargetGetStorageTierPolicy.Logs20140328GetStorageTierPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14555,6 +20032,8 @@ catch (ApiException<GetStorageTierPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetStorageTierPolicyError](src/AmazonCloudwatch/Errors/GetStorageTierPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetStorageTierPolicyError&gt;&gt; GetStorageTierPolicyAsResult(GetStorageTierPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14605,6 +20084,30 @@ catch (ApiException<ListAggregateLogGroupSummariesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAggregateLogGroupSummariesAsResult(
+    new ListAggregateLogGroupSummariesOperationRequest
+    {
+        XAmzTarget = XAmzTargetListAggregateLogGroupSummaries.Logs20140328ListAggregateLogGroupSummaries,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14623,6 +20126,8 @@ catch (ApiException<ListAggregateLogGroupSummariesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAggregateLogGroupSummariesError](src/AmazonCloudwatch/Errors/ListAggregateLogGroupSummariesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAggregateLogGroupSummariesError&gt;&gt; ListAggregateLogGroupSummariesAsResult(ListAggregateLogGroupSummariesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14673,6 +20178,29 @@ catch (ApiException<ListAnomaliesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAnomaliesAsResult(new ListAnomaliesOperationRequest
+{
+    XAmzTarget = XAmzTargetListAnomalies.Logs20140328ListAnomalies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14691,6 +20219,8 @@ catch (ApiException<ListAnomaliesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAnomaliesError](src/AmazonCloudwatch/Errors/ListAnomaliesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAnomaliesError&gt;&gt; ListAnomaliesAsResult(ListAnomaliesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14739,6 +20269,30 @@ catch (ApiException<ListAppMonitors2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAppMonitors2AsResult(new ListAppMonitors2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAppMonitorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14757,6 +20311,8 @@ catch (ApiException<ListAppMonitors2Error> ex)
 **OnSuccess**: <code>[ListAppMonitorsResponse](src/AmazonCloudwatch/Models/ListAppMonitorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAppMonitors2Error](src/AmazonCloudwatch/Errors/ListAppMonitors2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAppMonitorsResponse, ListAppMonitors2Error&gt;&gt; ListAppMonitors2AsResult(ListAppMonitors2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14808,6 +20364,33 @@ catch (ApiException<ListAssociatedGroups2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAssociatedGroups2AsResult(new ListAssociatedGroups2Request
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssociatedGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14826,6 +20409,8 @@ catch (ApiException<ListAssociatedGroups2Error> ex)
 **OnSuccess**: <code>[ListAssociatedGroupsResponse](src/AmazonCloudwatch/Models/ListAssociatedGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAssociatedGroups2Error](src/AmazonCloudwatch/Errors/ListAssociatedGroups2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssociatedGroupsResponse, ListAssociatedGroups2Error&gt;&gt; ListAssociatedGroups2AsResult(ListAssociatedGroups2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14874,6 +20459,30 @@ catch (ApiException<ListAttachedLinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAttachedLinksAsResult(new ListAttachedLinksOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAttachedLinksOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14892,6 +20501,8 @@ catch (ApiException<ListAttachedLinksError> ex)
 **OnSuccess**: <code>[ListAttachedLinksOutput](src/AmazonCloudwatch/Models/ListAttachedLinksOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAttachedLinksError](src/AmazonCloudwatch/Errors/ListAttachedLinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAttachedLinksOutput, ListAttachedLinksError&gt;&gt; ListAttachedLinksAsResult(ListAttachedLinksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14944,6 +20555,34 @@ catch (ApiException<ListAuditFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAuditFindingsAsResult(new ListAuditFindingsRequest
+{
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAuditFindingsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14962,6 +20601,8 @@ catch (ApiException<ListAuditFindingsError> ex)
 **OnSuccess**: <code>[ListAuditFindingsOutput](src/AmazonCloudwatch/Models/ListAuditFindingsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListAuditFindingsError](src/AmazonCloudwatch/Errors/ListAuditFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAuditFindingsOutput, ListAuditFindingsError&gt;&gt; ListAuditFindingsAsResult(ListAuditFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15012,6 +20653,29 @@ catch (ApiException<ListConfigurationHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListConfigurationHistoryAsResult(new ListConfigurationHistoryOperationRequest
+{
+    XAmzTarget = XAmzTargetListConfigurationHistory.Ec2WindowsBarleyServiceListConfigurationHistory,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15030,6 +20694,8 @@ catch (ApiException<ListConfigurationHistoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListConfigurationHistoryError](src/AmazonCloudwatch/Errors/ListConfigurationHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListConfigurationHistoryError&gt;&gt; ListConfigurationHistoryAsResult(ListConfigurationHistoryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15078,6 +20744,30 @@ catch (ApiException<ListEntityEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEntityEventsAsResult(new ListEntityEventsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEntityEventsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15096,6 +20786,8 @@ catch (ApiException<ListEntityEventsError> ex)
 **OnSuccess**: <code>[ListEntityEventsOutput](src/AmazonCloudwatch/Models/ListEntityEventsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListEntityEventsError](src/AmazonCloudwatch/Errors/ListEntityEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEntityEventsOutput, ListEntityEventsError&gt;&gt; ListEntityEventsAsResult(ListEntityEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15147,6 +20839,33 @@ catch (ApiException<ListGroupResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListGroupResourcesAsResult(new ListGroupResourcesRequest
+{
+    GroupIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupResourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15165,6 +20884,8 @@ catch (ApiException<ListGroupResourcesError> ex)
 **OnSuccess**: <code>[ListGroupResourcesResponse](src/AmazonCloudwatch/Models/ListGroupResourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListGroupResourcesError](src/AmazonCloudwatch/Errors/ListGroupResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupResourcesResponse, ListGroupResourcesError&gt;&gt; ListGroupResourcesAsResult(ListGroupResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15214,6 +20935,31 @@ catch (ApiException<ListGroupingAttributeDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListGroupingAttributeDefinitionsAsResult(
+    new ListGroupingAttributeDefinitionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupingAttributeDefinitionsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15232,6 +20978,8 @@ catch (ApiException<ListGroupingAttributeDefinitionsError> ex)
 **OnSuccess**: <code>[ListGroupingAttributeDefinitionsOutput](src/AmazonCloudwatch/Models/ListGroupingAttributeDefinitionsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListGroupingAttributeDefinitionsError](src/AmazonCloudwatch/Errors/ListGroupingAttributeDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupingAttributeDefinitionsOutput, ListGroupingAttributeDefinitionsError&gt;&gt; ListGroupingAttributeDefinitionsAsResult(ListGroupingAttributeDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15280,6 +21028,30 @@ catch (ApiException<ListGroups2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListGroups2AsResult(new ListGroups2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15298,6 +21070,8 @@ catch (ApiException<ListGroups2Error> ex)
 **OnSuccess**: <code>[ListGroupsResponse](src/AmazonCloudwatch/Models/ListGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListGroups2Error](src/AmazonCloudwatch/Errors/ListGroups2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGroupsResponse, ListGroups2Error&gt;&gt; ListGroups2AsResult(ListGroups2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15349,6 +21123,33 @@ catch (ApiException<ListHealthEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListHealthEventsAsResult(new ListHealthEventsRequest
+{
+    MonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListHealthEventsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15367,6 +21168,8 @@ catch (ApiException<ListHealthEventsError> ex)
 **OnSuccess**: <code>[ListHealthEventsOutput](src/AmazonCloudwatch/Models/ListHealthEventsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListHealthEventsError](src/AmazonCloudwatch/Errors/ListHealthEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListHealthEventsOutput, ListHealthEventsError&gt;&gt; ListHealthEventsAsResult(ListHealthEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15416,6 +21219,31 @@ catch (ApiException<ListInstrumentationConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListInstrumentationConfigurationsAsResult(
+    new ListInstrumentationConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InstrumentationConfigurationsPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15434,6 +21262,8 @@ catch (ApiException<ListInstrumentationConfigurationsError> ex)
 **OnSuccess**: <code>[InstrumentationConfigurationsPage](src/AmazonCloudwatch/Models/InstrumentationConfigurationsPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListInstrumentationConfigurationsError](src/AmazonCloudwatch/Errors/ListInstrumentationConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InstrumentationConfigurationsPage, ListInstrumentationConfigurationsError&gt;&gt; ListInstrumentationConfigurationsAsResult(ListInstrumentationConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15482,6 +21312,30 @@ catch (ApiException<ListInternetEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListInternetEventsAsResult(new ListInternetEventsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInternetEventsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15500,6 +21354,8 @@ catch (ApiException<ListInternetEventsError> ex)
 **OnSuccess**: <code>[ListInternetEventsOutput](src/AmazonCloudwatch/Models/ListInternetEventsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListInternetEventsError](src/AmazonCloudwatch/Errors/ListInternetEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInternetEventsOutput, ListInternetEventsError&gt;&gt; ListInternetEventsAsResult(ListInternetEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15548,6 +21404,30 @@ catch (ApiException<ListLinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLinksAsResult(new ListLinksOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLinksOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15566,6 +21446,8 @@ catch (ApiException<ListLinksError> ex)
 **OnSuccess**: <code>[ListLinksOutput](src/AmazonCloudwatch/Models/ListLinksOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListLinksError](src/AmazonCloudwatch/Errors/ListLinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLinksOutput, ListLinksError&gt;&gt; ListLinksAsResult(ListLinksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15616,6 +21498,29 @@ catch (ApiException<ListLogPatternSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLogPatternSetsAsResult(new ListLogPatternSetsOperationRequest
+{
+    XAmzTarget = XAmzTargetListLogPatternSets.Ec2WindowsBarleyServiceListLogPatternSets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15634,6 +21539,8 @@ catch (ApiException<ListLogPatternSetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListLogPatternSetsError](src/AmazonCloudwatch/Errors/ListLogPatternSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLogPatternSetsError&gt;&gt; ListLogPatternSetsAsResult(ListLogPatternSetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15686,6 +21593,34 @@ catch (ApiException<ListServiceDependenciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServiceDependenciesAsResult(new ListServiceDependenciesRequest
+{
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceDependenciesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15704,6 +21639,8 @@ catch (ApiException<ListServiceDependenciesError> ex)
 **OnSuccess**: <code>[ListServiceDependenciesOutput](src/AmazonCloudwatch/Models/ListServiceDependenciesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceDependenciesError](src/AmazonCloudwatch/Errors/ListServiceDependenciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceDependenciesOutput, ListServiceDependenciesError&gt;&gt; ListServiceDependenciesAsResult(ListServiceDependenciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15756,6 +21693,34 @@ catch (ApiException<ListServiceDependentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServiceDependentsAsResult(new ListServiceDependentsRequest
+{
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceDependentsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15774,6 +21739,8 @@ catch (ApiException<ListServiceDependentsError> ex)
 **OnSuccess**: <code>[ListServiceDependentsOutput](src/AmazonCloudwatch/Models/ListServiceDependentsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceDependentsError](src/AmazonCloudwatch/Errors/ListServiceDependentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceDependentsOutput, ListServiceDependentsError&gt;&gt; ListServiceDependentsAsResult(ListServiceDependentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15823,6 +21790,31 @@ catch (ApiException<ListServiceLevelObjectiveExclusionWindowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServiceLevelObjectiveExclusionWindowsAsResult(
+    new ListServiceLevelObjectiveExclusionWindowsRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceLevelObjectiveExclusionWindowsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15841,6 +21833,8 @@ catch (ApiException<ListServiceLevelObjectiveExclusionWindowsError> ex)
 **OnSuccess**: <code>[ListServiceLevelObjectiveExclusionWindowsOutput](src/AmazonCloudwatch/Models/ListServiceLevelObjectiveExclusionWindowsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceLevelObjectiveExclusionWindowsError](src/AmazonCloudwatch/Errors/ListServiceLevelObjectiveExclusionWindowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceLevelObjectiveExclusionWindowsOutput, ListServiceLevelObjectiveExclusionWindowsError&gt;&gt; ListServiceLevelObjectiveExclusionWindowsAsResult(ListServiceLevelObjectiveExclusionWindowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15889,6 +21883,30 @@ catch (ApiException<ListServiceLevelObjectivesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServiceLevelObjectivesAsResult(new ListServiceLevelObjectivesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceLevelObjectivesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15907,6 +21925,8 @@ catch (ApiException<ListServiceLevelObjectivesError> ex)
 **OnSuccess**: <code>[ListServiceLevelObjectivesOutput](src/AmazonCloudwatch/Models/ListServiceLevelObjectivesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceLevelObjectivesError](src/AmazonCloudwatch/Errors/ListServiceLevelObjectivesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceLevelObjectivesOutput, ListServiceLevelObjectivesError&gt;&gt; ListServiceLevelObjectivesAsResult(ListServiceLevelObjectivesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15959,6 +21979,34 @@ catch (ApiException<ListServiceOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServiceOperationsAsResult(new ListServiceOperationsRequest
+{
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceOperationsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15977,6 +22025,8 @@ catch (ApiException<ListServiceOperationsError> ex)
 **OnSuccess**: <code>[ListServiceOperationsOutput](src/AmazonCloudwatch/Models/ListServiceOperationsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceOperationsError](src/AmazonCloudwatch/Errors/ListServiceOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceOperationsOutput, ListServiceOperationsError&gt;&gt; ListServiceOperationsAsResult(ListServiceOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16025,6 +22075,30 @@ catch (ApiException<ListServiceStatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServiceStatesAsResult(new ListServiceStatesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceStatesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16043,6 +22117,8 @@ catch (ApiException<ListServiceStatesError> ex)
 **OnSuccess**: <code>[ListServiceStatesOutput](src/AmazonCloudwatch/Models/ListServiceStatesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceStatesError](src/AmazonCloudwatch/Errors/ListServiceStatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceStatesOutput, ListServiceStatesError&gt;&gt; ListServiceStatesAsResult(ListServiceStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16095,6 +22171,34 @@ catch (ApiException<ListServicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServicesAsResult(new ListServicesRequest
+{
+    StartTime = "some example string",
+    EndTime = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServicesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16113,6 +22217,8 @@ catch (ApiException<ListServicesError> ex)
 **OnSuccess**: <code>[ListServicesOutput](src/AmazonCloudwatch/Models/ListServicesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServicesError](src/AmazonCloudwatch/Errors/ListServicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServicesOutput, ListServicesError&gt;&gt; ListServicesAsResult(ListServicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16161,6 +22267,30 @@ catch (ApiException<ListSinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSinksAsResult(new ListSinksOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSinksOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16179,6 +22309,8 @@ catch (ApiException<ListSinksError> ex)
 **OnSuccess**: <code>[ListSinksOutput](src/AmazonCloudwatch/Models/ListSinksOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListSinksError](src/AmazonCloudwatch/Errors/ListSinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSinksOutput, ListSinksError&gt;&gt; ListSinksAsResult(ListSinksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16229,6 +22361,29 @@ catch (ApiException<ListTagsLogGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTagsLogGroupAsResult(new ListTagsLogGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetListTagsLogGroup.Logs20140328ListTagsLogGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16247,6 +22402,8 @@ catch (ApiException<ListTagsLogGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListTagsLogGroupError](src/AmazonCloudwatch/Errors/ListTagsLogGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsLogGroupError&gt;&gt; ListTagsLogGroupAsResult(ListTagsLogGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16297,6 +22454,30 @@ catch (ApiException<PutBearerTokenAuthenticationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutBearerTokenAuthenticationAsResult(
+    new PutBearerTokenAuthenticationOperationRequest
+    {
+        XAmzTarget = XAmzTargetPutBearerTokenAuthentication.Logs20140328PutBearerTokenAuthentication,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16315,6 +22496,8 @@ catch (ApiException<PutBearerTokenAuthenticationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutBearerTokenAuthenticationError](src/AmazonCloudwatch/Errors/PutBearerTokenAuthenticationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutBearerTokenAuthenticationError&gt;&gt; PutBearerTokenAuthenticationAsResult(PutBearerTokenAuthenticationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16365,6 +22548,29 @@ catch (ApiException<PutDestinationPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutDestinationPolicyAsResult(new PutDestinationPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutDestinationPolicy.Logs20140328PutDestinationPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16383,6 +22589,8 @@ catch (ApiException<PutDestinationPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutDestinationPolicyError](src/AmazonCloudwatch/Errors/PutDestinationPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutDestinationPolicyError&gt;&gt; PutDestinationPolicyAsResult(PutDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16431,6 +22639,30 @@ catch (ApiException<PutGroupingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutGroupingConfigurationAsResult(new PutGroupingConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutGroupingConfigurationOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16449,6 +22681,8 @@ catch (ApiException<PutGroupingConfigurationError> ex)
 **OnSuccess**: <code>[PutGroupingConfigurationOutput](src/AmazonCloudwatch/Models/PutGroupingConfigurationOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutGroupingConfigurationError](src/AmazonCloudwatch/Errors/PutGroupingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutGroupingConfigurationOutput, PutGroupingConfigurationError&gt;&gt; PutGroupingConfigurationAsResult(PutGroupingConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16499,6 +22733,29 @@ catch (ApiException<PutLogEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutLogEventsAsResult(new PutLogEventsOperationRequest
+{
+    XAmzTarget = XAmzTargetPutLogEvents.Logs20140328PutLogEvents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16517,6 +22774,8 @@ catch (ApiException<PutLogEventsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutLogEventsError](src/AmazonCloudwatch/Errors/PutLogEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutLogEventsError&gt;&gt; PutLogEventsAsResult(PutLogEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16567,6 +22826,30 @@ catch (ApiException<PutLogGroupDeletionProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutLogGroupDeletionProtectionAsResult(
+    new PutLogGroupDeletionProtectionOperationRequest
+    {
+        XAmzTarget = XAmzTargetPutLogGroupDeletionProtection.Logs20140328PutLogGroupDeletionProtection,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16585,6 +22868,8 @@ catch (ApiException<PutLogGroupDeletionProtectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutLogGroupDeletionProtectionError](src/AmazonCloudwatch/Errors/PutLogGroupDeletionProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutLogGroupDeletionProtectionError&gt;&gt; PutLogGroupDeletionProtectionAsResult(PutLogGroupDeletionProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16635,6 +22920,29 @@ catch (ApiException<PutRetentionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutRetentionPolicyAsResult(new PutRetentionPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutRetentionPolicy.Logs20140328PutRetentionPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16653,6 +22961,8 @@ catch (ApiException<PutRetentionPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutRetentionPolicyError](src/AmazonCloudwatch/Errors/PutRetentionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutRetentionPolicyError&gt;&gt; PutRetentionPolicyAsResult(PutRetentionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16701,6 +23011,30 @@ catch (ApiException<PutRumEvents2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutRumEvents2AsResult(new PutRumEvents2Request { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16719,6 +23053,8 @@ catch (ApiException<PutRumEvents2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutRumEvents2Error](src/AmazonCloudwatch/Errors/PutRumEvents2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutRumEvents2Error&gt;&gt; PutRumEvents2AsResult(PutRumEvents2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16767,6 +23103,30 @@ catch (ApiException<PutSinkPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutSinkPolicyAsResult(new PutSinkPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutSinkPolicyOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16785,6 +23145,8 @@ catch (ApiException<PutSinkPolicyError> ex)
 **OnSuccess**: <code>[PutSinkPolicyOutput](src/AmazonCloudwatch/Models/PutSinkPolicyOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutSinkPolicyError](src/AmazonCloudwatch/Errors/PutSinkPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutSinkPolicyOutput, PutSinkPolicyError&gt;&gt; PutSinkPolicyAsResult(PutSinkPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16835,6 +23197,29 @@ catch (ApiException<PutStorageTierPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutStorageTierPolicyAsResult(new PutStorageTierPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutStorageTierPolicy.Logs20140328PutStorageTierPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16853,6 +23238,8 @@ catch (ApiException<PutStorageTierPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutStorageTierPolicyError](src/AmazonCloudwatch/Errors/PutStorageTierPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutStorageTierPolicyError&gt;&gt; PutStorageTierPolicyAsResult(PutStorageTierPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16902,6 +23289,31 @@ catch (ApiException<ReportInstrumentationConfigurationStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ReportInstrumentationConfigurationStatusAsResult(
+    new ReportInstrumentationConfigurationStatusOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReportInstrumentationConfigurationStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16920,6 +23332,8 @@ catch (ApiException<ReportInstrumentationConfigurationStatusError> ex)
 **OnSuccess**: <code>[ReportInstrumentationConfigurationStatusResponse](src/AmazonCloudwatch/Models/ReportInstrumentationConfigurationStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ReportInstrumentationConfigurationStatusError](src/AmazonCloudwatch/Errors/ReportInstrumentationConfigurationStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReportInstrumentationConfigurationStatusResponse, ReportInstrumentationConfigurationStatusError&gt;&gt; ReportInstrumentationConfigurationStatusAsResult(ReportInstrumentationConfigurationStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16968,6 +23382,30 @@ catch (ApiException<StartCanaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartCanaryAsResult(new StartCanaryRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16986,6 +23424,8 @@ catch (ApiException<StartCanaryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartCanaryError](src/AmazonCloudwatch/Errors/StartCanaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartCanaryError&gt;&gt; StartCanaryAsResult(StartCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17037,6 +23477,33 @@ catch (ApiException<StartCanaryDryRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartCanaryDryRunAsResult(new StartCanaryDryRunRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartCanaryDryRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17055,6 +23522,8 @@ catch (ApiException<StartCanaryDryRunError> ex)
 **OnSuccess**: <code>[StartCanaryDryRunResponse](src/AmazonCloudwatch/Models/StartCanaryDryRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartCanaryDryRunError](src/AmazonCloudwatch/Errors/StartCanaryDryRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartCanaryDryRunResponse, StartCanaryDryRunError&gt;&gt; StartCanaryDryRunAsResult(StartCanaryDryRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17103,6 +23572,30 @@ catch (ApiException<StartDiscoveryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartDiscoveryAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -17111,6 +23604,8 @@ catch (ApiException<StartDiscoveryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartDiscoveryError](src/AmazonCloudwatch/Errors/StartDiscoveryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartDiscoveryError&gt;&gt; StartDiscoveryAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17161,6 +23656,29 @@ catch (ApiException<StartLiveTailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartLiveTailAsResult(new StartLiveTailOperationRequest
+{
+    XAmzTarget = XAmzTargetStartLiveTail.Logs20140328StartLiveTail,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17179,6 +23697,8 @@ catch (ApiException<StartLiveTailError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartLiveTailError](src/AmazonCloudwatch/Errors/StartLiveTailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartLiveTailError&gt;&gt; StartLiveTailAsResult(StartLiveTailOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17229,6 +23749,29 @@ catch (ApiException<StartQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartQueryAsResult(new StartQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetStartQuery.Logs20140328StartQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17247,6 +23790,8 @@ catch (ApiException<StartQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartQueryError](src/AmazonCloudwatch/Errors/StartQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartQueryError&gt;&gt; StartQueryAsResult(StartQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17296,6 +23841,31 @@ catch (ApiException<StartQueryAmazonCloudWatchOperationsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartQueryAmazonCloudWatchOperationsApiAsResult(
+    new StartQueryAmazonCloudWatchOperationsApiRequest { MonitorName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartQueryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17314,6 +23884,8 @@ catch (ApiException<StartQueryAmazonCloudWatchOperationsApiError> ex)
 **OnSuccess**: <code>[StartQueryOutput](src/AmazonCloudwatch/Models/StartQueryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartQueryAmazonCloudWatchOperationsApiError](src/AmazonCloudwatch/Errors/StartQueryAmazonCloudWatchOperationsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartQueryOutput, StartQueryAmazonCloudWatchOperationsApiError&gt;&gt; StartQueryAmazonCloudWatchOperationsApiAsResult(StartQueryAmazonCloudWatchOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17362,6 +23934,30 @@ catch (ApiException<StopCanaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopCanaryAsResult(new StopCanaryRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSyntheticsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type SyntheticsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17380,6 +23976,8 @@ catch (ApiException<StopCanaryError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StopCanaryError](src/AmazonCloudwatch/Errors/StopCanaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopCanaryError&gt;&gt; StopCanaryAsResult(StopCanaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17430,6 +24028,29 @@ catch (ApiException<StopQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopQueryAsResult(new StopQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetStopQuery.Logs20140328StopQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17448,6 +24069,8 @@ catch (ApiException<StopQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StopQueryError](src/AmazonCloudwatch/Errors/StopQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopQueryError&gt;&gt; StopQueryAsResult(StopQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17501,6 +24124,35 @@ catch (ApiException<StopQueryAmazonCloudWatchOperationsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopQueryAmazonCloudWatchOperationsApiAsResult(
+    new StopQueryAmazonCloudWatchOperationsApiRequest
+    {
+        MonitorName = "some example string",
+        QueryId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17519,6 +24171,8 @@ catch (ApiException<StopQueryAmazonCloudWatchOperationsApiError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StopQueryAmazonCloudWatchOperationsApiError](src/AmazonCloudwatch/Errors/StopQueryAmazonCloudWatchOperationsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopQueryAmazonCloudWatchOperationsApiError&gt;&gt; StopQueryAmazonCloudWatchOperationsApiAsResult(StopQueryAmazonCloudWatchOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17569,6 +24223,29 @@ catch (ApiException<UpdateAnomalyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAnomalyAsResult(new UpdateAnomalyOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateAnomaly.Logs20140328UpdateAnomaly,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17587,6 +24264,8 @@ catch (ApiException<UpdateAnomalyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateAnomalyError](src/AmazonCloudwatch/Errors/UpdateAnomalyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAnomalyError&gt;&gt; UpdateAnomalyAsResult(UpdateAnomalyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17637,6 +24316,30 @@ catch (ApiException<UpdateComponentConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateComponentConfigurationAsResult(
+    new UpdateComponentConfigurationOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateComponentConfiguration.Ec2WindowsBarleyServiceUpdateComponentConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17655,6 +24358,8 @@ catch (ApiException<UpdateComponentConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateComponentConfigurationError](src/AmazonCloudwatch/Errors/UpdateComponentConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateComponentConfigurationError&gt;&gt; UpdateComponentConfigurationAsResult(UpdateComponentConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17705,6 +24410,29 @@ catch (ApiException<UpdateDeliveryConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateDeliveryConfigurationAsResult(new UpdateDeliveryConfigurationOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateDeliveryConfiguration.Logs20140328UpdateDeliveryConfiguration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17723,6 +24451,8 @@ catch (ApiException<UpdateDeliveryConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateDeliveryConfigurationError](src/AmazonCloudwatch/Errors/UpdateDeliveryConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDeliveryConfigurationError&gt;&gt; UpdateDeliveryConfigurationAsResult(UpdateDeliveryConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17771,6 +24501,30 @@ catch (ApiException<UpdateLinkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateLinkAsResult(new UpdateLinkOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateLinkOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOamInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OamInvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17789,6 +24543,8 @@ catch (ApiException<UpdateLinkError> ex)
 **OnSuccess**: <code>[UpdateLinkOutput](src/AmazonCloudwatch/Models/UpdateLinkOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateLinkError](src/AmazonCloudwatch/Errors/UpdateLinkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateLinkOutput, UpdateLinkError&gt;&gt; UpdateLinkAsResult(UpdateLinkOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17844,6 +24600,33 @@ catch (ApiException<DeleteResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyApi.DeleteResourcePolicyAsResult(new DeleteResourcePolicyOperationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteResourcePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidPolicyRevisionIdException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidPolicyRevisionIdException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17862,6 +24645,8 @@ catch (ApiException<DeleteResourcePolicyError> ex)
 **OnSuccess**: <code>[DeleteResourcePolicyResponse](src/AmazonCloudwatch/Models/DeleteResourcePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteResourcePolicyError](src/AmazonCloudwatch/Errors/DeleteResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteResourcePolicyResponse, DeleteResourcePolicyError&gt;&gt; DeleteResourcePolicyAsResult(DeleteResourcePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17913,6 +24698,33 @@ catch (ApiException<GetResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyApi.GetResourcePolicyAsResult(new GetResourcePolicyRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetResourcePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetRumValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type RumValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17931,6 +24743,8 @@ catch (ApiException<GetResourcePolicyError> ex)
 **OnSuccess**: <code>[GetResourcePolicyResponse](src/AmazonCloudwatch/Models/GetResourcePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetResourcePolicyError](src/AmazonCloudwatch/Errors/GetResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetResourcePolicyResponse, GetResourcePolicyError&gt;&gt; GetResourcePolicyAsResult(GetResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17982,6 +24796,33 @@ catch (ApiException<PutResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PolicyApi.PutResourcePolicyAsResult(new PutResourcePolicyOperationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RumPutResourcePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidPolicyRevisionIdException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidPolicyRevisionIdException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18000,6 +24841,8 @@ catch (ApiException<PutResourcePolicyError> ex)
 **OnSuccess**: <code>[RumPutResourcePolicyResponse](src/AmazonCloudwatch/Models/RumPutResourcePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutResourcePolicyError](src/AmazonCloudwatch/Errors/PutResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RumPutResourcePolicyResponse, PutResourcePolicyError&gt;&gt; PutResourcePolicyAsResult(PutResourcePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18054,6 +24897,29 @@ catch (ApiException<DescribeProblemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProblemApi.DescribeProblemAsResult(new DescribeProblemOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchProblemApi.Ec2WindowsBarleyServiceDescribeProblem,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18072,6 +24938,8 @@ catch (ApiException<DescribeProblemError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeProblemError](src/AmazonCloudwatch/Errors/DescribeProblemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeProblemError&gt;&gt; DescribeProblemAsResult(DescribeProblemOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18122,6 +24990,29 @@ catch (ApiException<ListProblemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProblemApi.ListProblemsAsResult(new ListProblemsOperationRequest
+{
+    XAmzTarget = XAmzTargetListProblems.Ec2WindowsBarleyServiceListProblems,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18140,6 +25031,8 @@ catch (ApiException<ListProblemsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListProblemsError](src/AmazonCloudwatch/Errors/ListProblemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListProblemsError&gt;&gt; ListProblemsAsResult(ListProblemsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18190,6 +25083,29 @@ catch (ApiException<UpdateProblemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProblemApi.UpdateProblemAsResult(new UpdateProblemOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateProblem.Ec2WindowsBarleyServiceUpdateProblem,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18208,6 +25124,8 @@ catch (ApiException<UpdateProblemError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateProblemError](src/AmazonCloudwatch/Errors/UpdateProblemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateProblemError&gt;&gt; UpdateProblemAsResult(UpdateProblemOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18262,6 +25180,29 @@ catch (ApiException<DescribeQueriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Query.DescribeQueriesAsResult(new DescribeQueriesOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchQueryApi.Logs20140328DescribeQueries,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18280,6 +25221,8 @@ catch (ApiException<DescribeQueriesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeQueriesError](src/AmazonCloudwatch/Errors/DescribeQueriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeQueriesError&gt;&gt; DescribeQueriesAsResult(DescribeQueriesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18327,6 +25270,29 @@ catch (ApiException<StartQuery2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Query.StartQuery2AsResult(new StartQuery2Request
+{
+    XAmzTarget = XAmzTargetStartQuery.Logs20140328StartQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18345,6 +25311,8 @@ catch (ApiException<StartQuery2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartQuery2Error](src/AmazonCloudwatch/Errors/StartQuery2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartQuery2Error&gt;&gt; StartQuery2AsResult(StartQuery2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18396,6 +25364,33 @@ catch (ApiException<StartQueryAmazonCloudWatchQueryApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Query.StartQueryAmazonCloudWatchQueryApiAsResult(new StartQueryAmazonCloudWatchQueryApiRequest
+{
+    MonitorName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartQueryOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18414,6 +25409,8 @@ catch (ApiException<StartQueryAmazonCloudWatchQueryApiError> ex)
 **OnSuccess**: <code>[StartQueryOutput](src/AmazonCloudwatch/Models/StartQueryOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StartQueryAmazonCloudWatchQueryApiError](src/AmazonCloudwatch/Errors/StartQueryAmazonCloudWatchQueryApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartQueryOutput, StartQueryAmazonCloudWatchQueryApiError&gt;&gt; StartQueryAmazonCloudWatchQueryApiAsResult(StartQueryAmazonCloudWatchQueryApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18461,6 +25458,29 @@ catch (ApiException<StopQuery2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Query.StopQuery2AsResult(new StopQuery2Request
+{
+    XAmzTarget = XAmzTargetStopQuery.Logs20140328StopQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18479,6 +25499,8 @@ catch (ApiException<StopQuery2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StopQuery2Error](src/AmazonCloudwatch/Errors/StopQuery2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopQuery2Error&gt;&gt; StopQuery2AsResult(StopQuery2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18531,6 +25553,34 @@ catch (ApiException<StopQueryAmazonCloudWatchQueryApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Query.StopQueryAmazonCloudWatchQueryApiAsResult(new StopQueryAmazonCloudWatchQueryApiRequest
+{
+    MonitorName = "some example string",
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18549,6 +25599,8 @@ catch (ApiException<StopQueryAmazonCloudWatchQueryApiError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[StopQueryAmazonCloudWatchQueryApiError](src/AmazonCloudwatch/Errors/StopQueryAmazonCloudWatchQueryApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopQueryAmazonCloudWatchQueryApiError&gt;&gt; StopQueryAmazonCloudWatchQueryApiAsResult(StopQueryAmazonCloudWatchQueryApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18603,6 +25655,29 @@ catch (ApiException<DeleteQueryDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryDefinitionApi.DeleteQueryDefinitionAsResult(new DeleteQueryDefinitionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchQueryDefinitionApi.Logs20140328DeleteQueryDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18621,6 +25696,8 @@ catch (ApiException<DeleteQueryDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteQueryDefinitionError](src/AmazonCloudwatch/Errors/DeleteQueryDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteQueryDefinitionError&gt;&gt; DeleteQueryDefinitionAsResult(DeleteQueryDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18671,6 +25748,30 @@ catch (ApiException<DescribeQueryDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryDefinitionApi.DescribeQueryDefinitionsAsResult(
+    new DescribeQueryDefinitionsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeQueryDefinitions.Logs20140328DescribeQueryDefinitions,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18689,6 +25790,8 @@ catch (ApiException<DescribeQueryDefinitionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeQueryDefinitionsError](src/AmazonCloudwatch/Errors/DescribeQueryDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeQueryDefinitionsError&gt;&gt; DescribeQueryDefinitionsAsResult(DescribeQueryDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18739,6 +25842,29 @@ catch (ApiException<PutQueryDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryDefinitionApi.PutQueryDefinitionAsResult(new PutQueryDefinitionOperationRequest
+{
+    XAmzTarget = XAmzTargetPutQueryDefinition.Logs20140328PutQueryDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18757,6 +25883,8 @@ catch (ApiException<PutQueryDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutQueryDefinitionError](src/AmazonCloudwatch/Errors/PutQueryDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutQueryDefinitionError&gt;&gt; PutQueryDefinitionAsResult(PutQueryDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18812,6 +25940,30 @@ catch (ApiException<CreateResourceMetricsConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceMetricsConfigurationApi.CreateResourceMetricsConfigurationAsResult(
+    new CreateResourceMetricsConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchResourceMetricsConfigurationApi.GraniteServiceVersion20100801CreateResourceMetricsConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18830,6 +25982,8 @@ catch (ApiException<CreateResourceMetricsConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateResourceMetricsConfigurationError](src/AmazonCloudwatch/Errors/CreateResourceMetricsConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateResourceMetricsConfigurationError&gt;&gt; CreateResourceMetricsConfigurationAsResult(CreateResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18881,6 +26035,30 @@ catch (ApiException<DeleteResourceMetricsConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceMetricsConfigurationApi.DeleteResourceMetricsConfigurationAsResult(
+    new DeleteResourceMetricsConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteResourceMetricsConfiguration.GraniteServiceVersion20100801DeleteResourceMetricsConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18899,6 +26077,8 @@ catch (ApiException<DeleteResourceMetricsConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteResourceMetricsConfigurationError](src/AmazonCloudwatch/Errors/DeleteResourceMetricsConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteResourceMetricsConfigurationError&gt;&gt; DeleteResourceMetricsConfigurationAsResult(DeleteResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18950,6 +26130,30 @@ catch (ApiException<GetResourceMetricsConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceMetricsConfigurationApi.GetResourceMetricsConfigurationAsResult(
+    new GetResourceMetricsConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetGetResourceMetricsConfiguration.GraniteServiceVersion20100801GetResourceMetricsConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18968,6 +26172,8 @@ catch (ApiException<GetResourceMetricsConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetResourceMetricsConfigurationError](src/AmazonCloudwatch/Errors/GetResourceMetricsConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetResourceMetricsConfigurationError&gt;&gt; GetResourceMetricsConfigurationAsResult(GetResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19019,6 +26225,30 @@ catch (ApiException<UpdateResourceMetricsConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceMetricsConfigurationApi.UpdateResourceMetricsConfigurationAsResult(
+    new UpdateResourceMetricsConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateResourceMetricsConfiguration.GraniteServiceVersion20100801UpdateResourceMetricsConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19037,6 +26267,8 @@ catch (ApiException<UpdateResourceMetricsConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateResourceMetricsConfigurationError](src/AmazonCloudwatch/Errors/UpdateResourceMetricsConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateResourceMetricsConfigurationError&gt;&gt; UpdateResourceMetricsConfigurationAsResult(UpdateResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19091,6 +26323,29 @@ catch (ApiException<DeleteResourcePolicy2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourcePolicyApi.DeleteResourcePolicy2AsResult(new DeleteResourcePolicy2Request
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchResourcePolicyApi.Logs20140328DeleteResourcePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19109,6 +26364,8 @@ catch (ApiException<DeleteResourcePolicy2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteResourcePolicy2Error](src/AmazonCloudwatch/Errors/DeleteResourcePolicy2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteResourcePolicy2Error&gt;&gt; DeleteResourcePolicy2AsResult(DeleteResourcePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19159,6 +26416,30 @@ catch (ApiException<DescribeResourcePoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourcePolicyApi.DescribeResourcePoliciesAsResult(
+    new DescribeResourcePoliciesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeResourcePolicies.Logs20140328DescribeResourcePolicies,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19177,6 +26458,8 @@ catch (ApiException<DescribeResourcePoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeResourcePoliciesError](src/AmazonCloudwatch/Errors/DescribeResourcePoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeResourcePoliciesError&gt;&gt; DescribeResourcePoliciesAsResult(DescribeResourcePoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19227,6 +26510,29 @@ catch (ApiException<PutResourcePolicy2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourcePolicyApi.PutResourcePolicy2AsResult(new PutResourcePolicy2Request
+{
+    XAmzTarget = XAmzTargetPutResourcePolicy.Logs20140328PutResourcePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19245,6 +26551,8 @@ catch (ApiException<PutResourcePolicy2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutResourcePolicy2Error](src/AmazonCloudwatch/Errors/PutResourcePolicy2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutResourcePolicy2Error&gt;&gt; PutResourcePolicy2AsResult(PutResourcePolicy2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19299,6 +26607,29 @@ catch (ApiException<CreateScheduledQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledQuery.CreateScheduledQueryAsResult(new CreateScheduledQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchScheduledQueryApi.Logs20140328CreateScheduledQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19317,6 +26648,8 @@ catch (ApiException<CreateScheduledQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateScheduledQueryError](src/AmazonCloudwatch/Errors/CreateScheduledQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateScheduledQueryError&gt;&gt; CreateScheduledQueryAsResult(CreateScheduledQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19367,6 +26700,29 @@ catch (ApiException<DeleteScheduledQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledQuery.DeleteScheduledQueryAsResult(new DeleteScheduledQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteScheduledQuery.Logs20140328DeleteScheduledQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19385,6 +26741,8 @@ catch (ApiException<DeleteScheduledQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteScheduledQueryError](src/AmazonCloudwatch/Errors/DeleteScheduledQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteScheduledQueryError&gt;&gt; DeleteScheduledQueryAsResult(DeleteScheduledQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19435,6 +26793,29 @@ catch (ApiException<GetScheduledQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledQuery.GetScheduledQueryAsResult(new GetScheduledQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetGetScheduledQuery.Logs20140328GetScheduledQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19453,6 +26834,8 @@ catch (ApiException<GetScheduledQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetScheduledQueryError](src/AmazonCloudwatch/Errors/GetScheduledQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetScheduledQueryError&gt;&gt; GetScheduledQueryAsResult(GetScheduledQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19503,6 +26886,29 @@ catch (ApiException<ListScheduledQueriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledQuery.ListScheduledQueriesAsResult(new ListScheduledQueriesOperationRequest
+{
+    XAmzTarget = XAmzTargetListScheduledQueries.Logs20140328ListScheduledQueries,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19521,6 +26927,8 @@ catch (ApiException<ListScheduledQueriesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListScheduledQueriesError](src/AmazonCloudwatch/Errors/ListScheduledQueriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListScheduledQueriesError&gt;&gt; ListScheduledQueriesAsResult(ListScheduledQueriesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19571,6 +26979,29 @@ catch (ApiException<UpdateScheduledQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ScheduledQuery.UpdateScheduledQueryAsResult(new UpdateScheduledQueryOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateScheduledQuery.Logs20140328UpdateScheduledQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19589,6 +27020,8 @@ catch (ApiException<UpdateScheduledQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateScheduledQueryError](src/AmazonCloudwatch/Errors/UpdateScheduledQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateScheduledQueryError&gt;&gt; UpdateScheduledQueryAsResult(UpdateScheduledQueryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19641,6 +27074,30 @@ catch (ApiException<CreateServiceLevelObjectiveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Slo.CreateServiceLevelObjectiveAsResult(new CreateServiceLevelObjectiveRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateServiceLevelObjectiveOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19659,6 +27116,8 @@ catch (ApiException<CreateServiceLevelObjectiveError> ex)
 **OnSuccess**: <code>[CreateServiceLevelObjectiveOutput](src/AmazonCloudwatch/Models/CreateServiceLevelObjectiveOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[CreateServiceLevelObjectiveError](src/AmazonCloudwatch/Errors/CreateServiceLevelObjectiveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateServiceLevelObjectiveOutput, CreateServiceLevelObjectiveError&gt;&gt; CreateServiceLevelObjectiveAsResult(CreateServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19710,6 +27169,33 @@ catch (ApiException<DeleteServiceLevelObjectiveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Slo.DeleteServiceLevelObjectiveAsResult(new DeleteServiceLevelObjectiveRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19728,6 +27214,8 @@ catch (ApiException<DeleteServiceLevelObjectiveError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteServiceLevelObjectiveError](src/AmazonCloudwatch/Errors/DeleteServiceLevelObjectiveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteServiceLevelObjectiveError&gt;&gt; DeleteServiceLevelObjectiveAsResult(DeleteServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19779,6 +27267,33 @@ catch (ApiException<GetServiceLevelObjectiveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Slo.GetServiceLevelObjectiveAsResult(new GetServiceLevelObjectiveRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetServiceLevelObjectiveOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19797,6 +27312,8 @@ catch (ApiException<GetServiceLevelObjectiveError> ex)
 **OnSuccess**: <code>[GetServiceLevelObjectiveOutput](src/AmazonCloudwatch/Models/GetServiceLevelObjectiveOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetServiceLevelObjectiveError](src/AmazonCloudwatch/Errors/GetServiceLevelObjectiveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetServiceLevelObjectiveOutput, GetServiceLevelObjectiveError&gt;&gt; GetServiceLevelObjectiveAsResult(GetServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19845,6 +27362,30 @@ catch (ApiException<ListServiceLevelObjectives2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Slo.ListServiceLevelObjectives2AsResult(new ListServiceLevelObjectives2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListServiceLevelObjectivesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19863,6 +27404,8 @@ catch (ApiException<ListServiceLevelObjectives2Error> ex)
 **OnSuccess**: <code>[ListServiceLevelObjectivesOutput](src/AmazonCloudwatch/Models/ListServiceLevelObjectivesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListServiceLevelObjectives2Error](src/AmazonCloudwatch/Errors/ListServiceLevelObjectives2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListServiceLevelObjectivesOutput, ListServiceLevelObjectives2Error&gt;&gt; ListServiceLevelObjectives2AsResult(ListServiceLevelObjectives2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19914,6 +27457,33 @@ catch (ApiException<UpdateServiceLevelObjectiveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Slo.UpdateServiceLevelObjectiveAsResult(new UpdateServiceLevelObjectiveRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateServiceLevelObjectiveOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19932,6 +27502,8 @@ catch (ApiException<UpdateServiceLevelObjectiveError> ex)
 **OnSuccess**: <code>[UpdateServiceLevelObjectiveOutput](src/AmazonCloudwatch/Models/UpdateServiceLevelObjectiveOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateServiceLevelObjectiveError](src/AmazonCloudwatch/Errors/UpdateServiceLevelObjectiveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateServiceLevelObjectiveOutput, UpdateServiceLevelObjectiveError&gt;&gt; UpdateServiceLevelObjectiveAsResult(UpdateServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19986,6 +27558,30 @@ catch (ApiException<AssociateSourceToS3TableIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceApi.AssociateSourceToS3TableIntegrationAsResult(
+    new AssociateSourceToS3TableIntegrationOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchSourceApi.Logs20140328AssociateSourceToS3TableIntegration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20004,6 +27600,8 @@ catch (ApiException<AssociateSourceToS3TableIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[AssociateSourceToS3TableIntegrationError](src/AmazonCloudwatch/Errors/AssociateSourceToS3TableIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateSourceToS3TableIntegrationError&gt;&gt; AssociateSourceToS3TableIntegrationAsResult(AssociateSourceToS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20055,6 +27653,30 @@ catch (ApiException<DisassociateSourceFromS3TableIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceApi.DisassociateSourceFromS3TableIntegrationAsResult(
+    new DisassociateSourceFromS3TableIntegrationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDisassociateSourceFromS3TableIntegration.Logs20140328DisassociateSourceFromS3TableIntegration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20073,6 +27695,8 @@ catch (ApiException<DisassociateSourceFromS3TableIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DisassociateSourceFromS3TableIntegrationError](src/AmazonCloudwatch/Errors/DisassociateSourceFromS3TableIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateSourceFromS3TableIntegrationError&gt;&gt; DisassociateSourceFromS3TableIntegrationAsResult(DisassociateSourceFromS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20123,6 +27747,30 @@ catch (ApiException<ListSourcesForS3TableIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceApi.ListSourcesForS3TableIntegrationAsResult(
+    new ListSourcesForS3TableIntegrationOperationRequest
+    {
+        XAmzTarget = XAmzTargetListSourcesForS3TableIntegration.Logs20140328ListSourcesForS3TableIntegration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20141,6 +27789,8 @@ catch (ApiException<ListSourcesForS3TableIntegrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListSourcesForS3TableIntegrationError](src/AmazonCloudwatch/Errors/ListSourcesForS3TableIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSourcesForS3TableIntegrationError&gt;&gt; ListSourcesForS3TableIntegrationAsResult(ListSourcesForS3TableIntegrationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20195,6 +27845,30 @@ catch (ApiException<DeleteSubscriptionFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionFilterApi.DeleteSubscriptionFilterAsResult(
+    new DeleteSubscriptionFilterOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchSubscriptionFilterApi.Logs20140328DeleteSubscriptionFilter,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20213,6 +27887,8 @@ catch (ApiException<DeleteSubscriptionFilterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteSubscriptionFilterError](src/AmazonCloudwatch/Errors/DeleteSubscriptionFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSubscriptionFilterError&gt;&gt; DeleteSubscriptionFilterAsResult(DeleteSubscriptionFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20263,6 +27939,30 @@ catch (ApiException<DescribeSubscriptionFiltersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionFilterApi.DescribeSubscriptionFiltersAsResult(
+    new DescribeSubscriptionFiltersOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeSubscriptionFilters.Logs20140328DescribeSubscriptionFilters,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20281,6 +27981,8 @@ catch (ApiException<DescribeSubscriptionFiltersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeSubscriptionFiltersError](src/AmazonCloudwatch/Errors/DescribeSubscriptionFiltersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeSubscriptionFiltersError&gt;&gt; DescribeSubscriptionFiltersAsResult(DescribeSubscriptionFiltersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20331,6 +28033,29 @@ catch (ApiException<PutSubscriptionFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SubscriptionFilterApi.PutSubscriptionFilterAsResult(new PutSubscriptionFilterOperationRequest
+{
+    XAmzTarget = XAmzTargetPutSubscriptionFilter.Logs20140328PutSubscriptionFilter,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20349,6 +28074,8 @@ catch (ApiException<PutSubscriptionFilterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutSubscriptionFilterError](src/AmazonCloudwatch/Errors/PutSubscriptionFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutSubscriptionFilterError&gt;&gt; PutSubscriptionFilterAsResult(PutSubscriptionFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20403,6 +28130,30 @@ catch (ApiException<DeleteSyslogConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SyslogConfigurationApi.DeleteSyslogConfigurationAsResult(
+    new DeleteSyslogConfigurationOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonCloudWatchSyslogConfigurationApi.Logs20140328DeleteSyslogConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20421,6 +28172,8 @@ catch (ApiException<DeleteSyslogConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteSyslogConfigurationError](src/AmazonCloudwatch/Errors/DeleteSyslogConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSyslogConfigurationError&gt;&gt; DeleteSyslogConfigurationAsResult(DeleteSyslogConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20471,6 +28224,30 @@ catch (ApiException<ListSyslogConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SyslogConfigurationApi.ListSyslogConfigurationsAsResult(
+    new ListSyslogConfigurationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListSyslogConfigurations.Logs20140328ListSyslogConfigurations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20489,6 +28266,8 @@ catch (ApiException<ListSyslogConfigurationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListSyslogConfigurationsError](src/AmazonCloudwatch/Errors/ListSyslogConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSyslogConfigurationsError&gt;&gt; ListSyslogConfigurationsAsResult(ListSyslogConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20539,6 +28318,30 @@ catch (ApiException<PutSyslogConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SyslogConfigurationApi.PutSyslogConfigurationAsResult(
+    new PutSyslogConfigurationOperationRequest
+    {
+        XAmzTarget = XAmzTargetPutSyslogConfiguration.Logs20140328PutSyslogConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20557,6 +28360,8 @@ catch (ApiException<PutSyslogConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutSyslogConfigurationError](src/AmazonCloudwatch/Errors/PutSyslogConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutSyslogConfigurationError&gt;&gt; PutSyslogConfigurationAsResult(PutSyslogConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20611,6 +28416,29 @@ catch (ApiException<DeleteTransformerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Transformer.DeleteTransformerAsResult(new DeleteTransformerOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchTransformerApi.Logs20140328DeleteTransformer,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20629,6 +28457,8 @@ catch (ApiException<DeleteTransformerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DeleteTransformerError](src/AmazonCloudwatch/Errors/DeleteTransformerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteTransformerError&gt;&gt; DeleteTransformerAsResult(DeleteTransformerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20679,6 +28509,29 @@ catch (ApiException<GetTransformerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Transformer.GetTransformerAsResult(new GetTransformerOperationRequest
+{
+    XAmzTarget = XAmzTargetGetTransformer.Logs20140328GetTransformer,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20697,6 +28550,8 @@ catch (ApiException<GetTransformerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[GetTransformerError](src/AmazonCloudwatch/Errors/GetTransformerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetTransformerError&gt;&gt; GetTransformerAsResult(GetTransformerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20747,6 +28602,29 @@ catch (ApiException<PutTransformerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Transformer.PutTransformerAsResult(new PutTransformerOperationRequest
+{
+    XAmzTarget = XAmzTargetPutTransformer.Logs20140328PutTransformer,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20765,6 +28643,8 @@ catch (ApiException<PutTransformerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[PutTransformerError](src/AmazonCloudwatch/Errors/PutTransformerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutTransformerError&gt;&gt; PutTransformerAsResult(PutTransformerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20815,6 +28695,29 @@ catch (ApiException<TestTransformerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Transformer.TestTransformerAsResult(new TestTransformerOperationRequest
+{
+    XAmzTarget = XAmzTargetTestTransformer.Logs20140328TestTransformer,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20833,6 +28736,8 @@ catch (ApiException<TestTransformerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[TestTransformerError](src/AmazonCloudwatch/Errors/TestTransformerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TestTransformerError&gt;&gt; TestTransformerAsResult(TestTransformerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20887,6 +28792,29 @@ catch (ApiException<AddWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadApi.AddWorkloadAsResult(new AddWorkloadOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudWatchWorkloadApi.Ec2WindowsBarleyServiceAddWorkload,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20905,6 +28833,8 @@ catch (ApiException<AddWorkloadError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[AddWorkloadError](src/AmazonCloudwatch/Errors/AddWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddWorkloadError&gt;&gt; AddWorkloadAsResult(AddWorkloadOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20955,6 +28885,29 @@ catch (ApiException<DescribeWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadApi.DescribeWorkloadAsResult(new DescribeWorkloadOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeWorkload.Ec2WindowsBarleyServiceDescribeWorkload,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20973,6 +28926,8 @@ catch (ApiException<DescribeWorkloadError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[DescribeWorkloadError](src/AmazonCloudwatch/Errors/DescribeWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeWorkloadError&gt;&gt; DescribeWorkloadAsResult(DescribeWorkloadOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21023,6 +28978,29 @@ catch (ApiException<ListWorkloadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadApi.ListWorkloadsAsResult(new ListWorkloadsOperationRequest
+{
+    XAmzTarget = XAmzTargetListWorkloads.Ec2WindowsBarleyServiceListWorkloads,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21041,6 +29019,8 @@ catch (ApiException<ListWorkloadsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[ListWorkloadsError](src/AmazonCloudwatch/Errors/ListWorkloadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListWorkloadsError&gt;&gt; ListWorkloadsAsResult(ListWorkloadsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21091,6 +29071,29 @@ catch (ApiException<RemoveWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadApi.RemoveWorkloadAsResult(new RemoveWorkloadOperationRequest
+{
+    XAmzTarget = XAmzTargetRemoveWorkload.Ec2WindowsBarleyServiceRemoveWorkload,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21109,6 +29112,8 @@ catch (ApiException<RemoveWorkloadError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[RemoveWorkloadError](src/AmazonCloudwatch/Errors/RemoveWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveWorkloadError&gt;&gt; RemoveWorkloadAsResult(RemoveWorkloadOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21159,6 +29164,29 @@ catch (ApiException<UpdateWorkloadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkloadApi.UpdateWorkloadAsResult(new UpdateWorkloadOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateWorkload.Ec2WindowsBarleyServiceUpdateWorkload,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21177,6 +29205,8 @@ catch (ApiException<UpdateWorkloadError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudwatch/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkloadError](src/AmazonCloudwatch/Errors/UpdateWorkloadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateWorkloadError&gt;&gt; UpdateWorkloadAsResult(UpdateWorkloadOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

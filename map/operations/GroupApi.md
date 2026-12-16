@@ -12,6 +12,7 @@ Accessor: `client.GroupApi` · Source: `src/AmazonCloudwatch/Api/GroupApi.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateGroup(CreateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateGroupResponse`
+- **Result**: `Task<ApiResult<CreateGroupResponse, CreateGroupError>> CreateGroupAsResult(CreateGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsServiceQuotaExceededException([NotNullWhen(true)] out SyntheticsServiceQuotaExceededException? value)` [402] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.GroupApi` · Source: `src/AmazonCloudwatch/Api/GroupApi.cs` ·
 - **Signature**: `DeleteGroup(DeleteGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupIdentifier`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteGroupError>> DeleteGroupAsResult(DeleteGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsResourceNotFoundException([NotNullWhen(true)] out SyntheticsResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.GroupApi` · Source: `src/AmazonCloudwatch/Api/GroupApi.cs` ·
 - **Signature**: `GetGroup(GetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GroupIdentifier`
 - **Returns**: `GetGroupResponse`
+- **Result**: `Task<ApiResult<GetGroupResponse, GetGroupError>> GetGroupAsResult(GetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsResourceNotFoundException([NotNullWhen(true)] out SyntheticsResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.GroupApi` · Source: `src/AmazonCloudwatch/Api/GroupApi.cs` ·
 - **Signature**: `ListAssociatedGroups(ListAssociatedGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `ListAssociatedGroupsResponse`
+- **Result**: `Task<ApiResult<ListAssociatedGroupsResponse, ListAssociatedGroupsError>> ListAssociatedGroupsAsResult(ListAssociatedGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssociatedGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsResourceNotFoundException([NotNullWhen(true)] out SyntheticsResourceNotFoundException? value)` [404] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.GroupApi` · Source: `src/AmazonCloudwatch/Api/GroupApi.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListGroups(ListGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListGroupsResponse`
+- **Result**: `Task<ApiResult<ListGroupsResponse, ListGroupsError>> ListGroupsAsResult(ListGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSyntheticsValidationException([NotNullWhen(true)] out SyntheticsValidationException? value)` [400] · `TryGetSyntheticsInternalServerException([NotNullWhen(true)] out SyntheticsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

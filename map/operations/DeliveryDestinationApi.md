@@ -12,6 +12,7 @@ Accessor: `client.DeliveryDestinationApi` · Source: `src/AmazonCloudwatch/Api/D
 - **Signature**: `DeleteDeliveryDestination(DeleteDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDeliveryDestinationError>> DeleteDeliveryDestinationAsResult(DeleteDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeliveryDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DeliveryDestinationApi` · Source: `src/AmazonCloudwatch/Api/D
 - **Signature**: `DescribeDeliveryDestinations(DescribeDeliveryDestinationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeDeliveryDestinationsError>> DescribeDeliveryDestinationsAsResult(DescribeDeliveryDestinationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDeliveryDestinationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DeliveryDestinationApi` · Source: `src/AmazonCloudwatch/Api/D
 - **Signature**: `GetDeliveryDestination(GetDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeliveryDestinationError>> GetDeliveryDestinationAsResult(GetDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeliveryDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.DeliveryDestinationApi` · Source: `src/AmazonCloudwatch/Api/D
 - **Signature**: `PutDeliveryDestination(PutDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutDeliveryDestinationError>> PutDeliveryDestinationAsResult(PutDeliveryDestinationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDeliveryDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

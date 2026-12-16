@@ -12,6 +12,7 @@ Accessor: `client.DeliveryDestinationPolicy` · Source: `src/AmazonCloudwatch/Ap
 - **Signature**: `DeleteDeliveryDestinationPolicy(DeleteDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDeliveryDestinationPolicyError>> DeleteDeliveryDestinationPolicyAsResult(DeleteDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeliveryDestinationPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DeliveryDestinationPolicy` · Source: `src/AmazonCloudwatch/Ap
 - **Signature**: `GetDeliveryDestinationPolicy(GetDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDeliveryDestinationPolicyError>> GetDeliveryDestinationPolicyAsResult(GetDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeliveryDestinationPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DeliveryDestinationPolicy` · Source: `src/AmazonCloudwatch/Ap
 - **Signature**: `PutDeliveryDestinationPolicy(PutDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutDeliveryDestinationPolicyError>> PutDeliveryDestinationPolicyAsResult(PutDeliveryDestinationPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDeliveryDestinationPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

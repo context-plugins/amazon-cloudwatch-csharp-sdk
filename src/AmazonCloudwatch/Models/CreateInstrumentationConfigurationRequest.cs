@@ -42,8 +42,9 @@ public record CreateInstrumentationConfigurationRequest
     /// <summary>
     /// The telemetry signal type to emit for this instrumentation. The supported value is SNAPSHOT.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("SignalType")]
-    public string SignalType { get; } = "SNAPSHOT";
+    public string SignalType { get; private init; } = "SNAPSHOT";
 
     /// <summary>
     /// Exactly one member is set.

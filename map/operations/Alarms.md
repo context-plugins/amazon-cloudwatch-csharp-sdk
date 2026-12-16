@@ -13,6 +13,7 @@ Accessor: `client.Alarms` · Source: `src/AmazonCloudwatch/Api/Alarms.cs` · 4 o
 - **Signature**: `DeleteAlarms(DeleteAlarmsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteAlarmsError>> DeleteAlarmsAsResult(DeleteAlarmsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAlarmsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Alarms` · Source: `src/AmazonCloudwatch/Api/Alarms.cs` · 4 o
 - **Signature**: `DescribeAlarms(DescribeAlarmsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAlarmsError>> DescribeAlarmsAsResult(DescribeAlarmsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAlarmsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Alarms` · Source: `src/AmazonCloudwatch/Api/Alarms.cs` · 4 o
 - **Signature**: `DescribeAlarmsForMetric(DescribeAlarmsForMetricRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeAlarmsForMetricAsResult(DescribeAlarmsForMetricRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -59,6 +62,7 @@ Accessor: `client.Alarms` · Source: `src/AmazonCloudwatch/Api/Alarms.cs` · 4 o
 - **Signature**: `PutMetricAlarm(PutMetricAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutMetricAlarmError>> PutMetricAlarmAsResult(PutMetricAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutMetricAlarmError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

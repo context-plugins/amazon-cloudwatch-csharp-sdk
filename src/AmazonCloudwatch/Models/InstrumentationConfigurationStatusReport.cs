@@ -20,8 +20,9 @@ public record InstrumentationConfigurationStatusReport
     /// <summary>
     /// The telemetry signal type for this instrumentation configuration.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("SignalType")]
-    public string SignalType { get; } = "SNAPSHOT";
+    public string SignalType { get; private init; } = "SNAPSHOT";
 
     /// <summary>
     /// The stable hash of the instrumentation location that identifies the configuration being reported.

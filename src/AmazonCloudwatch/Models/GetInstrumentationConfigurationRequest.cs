@@ -40,8 +40,9 @@ public record GetInstrumentationConfigurationRequest
     /// <summary>
     /// Signal type for the instrumentation configuration.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("SignalType")]
-    public string SignalType { get; } = "SNAPSHOT";
+    public string SignalType { get; private init; } = "SNAPSHOT";
 
     /// <summary>
     /// Exactly one member is set.

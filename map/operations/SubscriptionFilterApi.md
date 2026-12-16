@@ -12,6 +12,7 @@ Accessor: `client.SubscriptionFilterApi` · Source: `src/AmazonCloudwatch/Api/Su
 - **Signature**: `DeleteSubscriptionFilter(DeleteSubscriptionFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteSubscriptionFilterError>> DeleteSubscriptionFilterAsResult(DeleteSubscriptionFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSubscriptionFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.SubscriptionFilterApi` · Source: `src/AmazonCloudwatch/Api/Su
 - **Signature**: `DescribeSubscriptionFilters(DescribeSubscriptionFiltersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeSubscriptionFiltersError>> DescribeSubscriptionFiltersAsResult(DescribeSubscriptionFiltersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSubscriptionFiltersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.SubscriptionFilterApi` · Source: `src/AmazonCloudwatch/Api/Su
 - **Signature**: `PutSubscriptionFilter(PutSubscriptionFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutSubscriptionFilterError>> PutSubscriptionFilterAsResult(PutSubscriptionFilterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutSubscriptionFilterError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

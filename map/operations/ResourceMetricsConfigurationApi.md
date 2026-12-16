@@ -13,6 +13,7 @@ Accessor: `client.ResourceMetricsConfigurationApi` · Source: `src/AmazonCloudwa
 - **Signature**: `CreateResourceMetricsConfiguration(CreateResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateResourceMetricsConfigurationError>> CreateResourceMetricsConfigurationAsResult(CreateResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateResourceMetricsConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.ResourceMetricsConfigurationApi` · Source: `src/AmazonCloudwa
 - **Signature**: `DeleteResourceMetricsConfiguration(DeleteResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteResourceMetricsConfigurationError>> DeleteResourceMetricsConfigurationAsResult(DeleteResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteResourceMetricsConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.ResourceMetricsConfigurationApi` · Source: `src/AmazonCloudwa
 - **Signature**: `GetResourceMetricsConfiguration(GetResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetResourceMetricsConfigurationError>> GetResourceMetricsConfigurationAsResult(GetResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourceMetricsConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.ResourceMetricsConfigurationApi` · Source: `src/AmazonCloudwa
 - **Signature**: `UpdateResourceMetricsConfiguration(UpdateResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateResourceMetricsConfigurationError>> UpdateResourceMetricsConfigurationAsResult(UpdateResourceMetricsConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateResourceMetricsConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

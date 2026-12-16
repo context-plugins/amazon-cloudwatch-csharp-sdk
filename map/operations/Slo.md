@@ -12,6 +12,7 @@ Accessor: `client.Slo` · Source: `src/AmazonCloudwatch/Api/Slo.cs` · 5 operati
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateServiceLevelObjective(CreateServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateServiceLevelObjectiveOutput`
+- **Result**: `Task<ApiResult<CreateServiceLevelObjectiveOutput, CreateServiceLevelObjectiveError>> CreateServiceLevelObjectiveAsResult(CreateServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateServiceLevelObjectiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetApplicationSignalsServiceQuotaExceededException([NotNullWhen(true)] out ApplicationSignalsServiceQuotaExceededException? value)` [402] · `TryGetApplicationSignalsAccessDeniedException([NotNullWhen(true)] out ApplicationSignalsAccessDeniedException? value)` [403] · `TryGetApplicationSignalsConflictException([NotNullWhen(true)] out ApplicationSignalsConflictException? value)` [409] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Slo` · Source: `src/AmazonCloudwatch/Api/Slo.cs` · 5 operati
 - **Signature**: `DeleteServiceLevelObjective(DeleteServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteServiceLevelObjectiveError>> DeleteServiceLevelObjectiveAsResult(DeleteServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteServiceLevelObjectiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetApplicationSignalsResourceNotFoundException([NotNullWhen(true)] out ApplicationSignalsResourceNotFoundException? value)` [404] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Slo` · Source: `src/AmazonCloudwatch/Api/Slo.cs` · 5 operati
 - **Signature**: `GetServiceLevelObjective(GetServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GetServiceLevelObjectiveOutput`
+- **Result**: `Task<ApiResult<GetServiceLevelObjectiveOutput, GetServiceLevelObjectiveError>> GetServiceLevelObjectiveAsResult(GetServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetServiceLevelObjectiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetApplicationSignalsResourceNotFoundException([NotNullWhen(true)] out ApplicationSignalsResourceNotFoundException? value)` [404] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Slo` · Source: `src/AmazonCloudwatch/Api/Slo.cs` · 5 operati
 - **Signature**: `ListServiceLevelObjectives2(ListServiceLevelObjectives2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `OperationName` ← `OperationName`, `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`, `IncludeLinkedAccounts` ← `IncludeLinkedAccounts`, `SloOwnerAwsAccountId` ← `SloOwnerAwsAccountId`
 - **Returns**: `ListServiceLevelObjectivesOutput`
+- **Result**: `Task<ApiResult<ListServiceLevelObjectivesOutput, ListServiceLevelObjectives2Error>> ListServiceLevelObjectives2AsResult(ListServiceLevelObjectives2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListServiceLevelObjectives2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Slo` · Source: `src/AmazonCloudwatch/Api/Slo.cs` · 5 operati
 - **Signature**: `UpdateServiceLevelObjective(UpdateServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `UpdateServiceLevelObjectiveOutput`
+- **Result**: `Task<ApiResult<UpdateServiceLevelObjectiveOutput, UpdateServiceLevelObjectiveError>> UpdateServiceLevelObjectiveAsResult(UpdateServiceLevelObjectiveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateServiceLevelObjectiveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetApplicationSignalsResourceNotFoundException([NotNullWhen(true)] out ApplicationSignalsResourceNotFoundException? value)` [404] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

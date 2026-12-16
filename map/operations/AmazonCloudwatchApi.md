@@ -13,6 +13,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `AssociateDatasetKmsKey(AssociateDatasetKmsKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AssociateDatasetKmsKeyError>> AssociateDatasetKmsKeyAsResult(AssociateDatasetKmsKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateDatasetKmsKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `DescribeAlarmContributors(DescribeAlarmContributorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAlarmContributorsError>> DescribeAlarmContributorsAsResult(DescribeAlarmContributorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAlarmContributorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `DescribeAlarmHistory(DescribeAlarmHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeAlarmHistoryError>> DescribeAlarmHistoryAsResult(DescribeAlarmHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAlarmHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `DisableAlarmActions(DisableAlarmActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DisableAlarmActionsAsResult(DisableAlarmActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -75,6 +79,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `DisassociateDatasetKmsKey(DisassociateDatasetKmsKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DisassociateDatasetKmsKeyError>> DisassociateDatasetKmsKeyAsResult(DisassociateDatasetKmsKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateDatasetKmsKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +96,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `EnableAlarmActions(EnableAlarmActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> EnableAlarmActionsAsResult(EnableAlarmActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -105,6 +111,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `GetDataset(GetDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDatasetError>> GetDatasetAsResult(GetDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDatasetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -121,6 +128,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `GetInsightRuleReport(GetInsightRuleReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetInsightRuleReportError>> GetInsightRuleReportAsResult(GetInsightRuleReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInsightRuleReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -137,6 +145,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `GetMetricData(GetMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetMetricDataError>> GetMetricDataAsResult(GetMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMetricDataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -153,6 +162,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `GetMetricStatistics(GetMetricStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetMetricStatisticsError>> GetMetricStatisticsAsResult(GetMetricStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMetricStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -169,6 +179,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `GetMetricWidgetImage(GetMetricWidgetImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> GetMetricWidgetImageAsResult(GetMetricWidgetImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -183,6 +194,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `ListManagedInsightRules(ListManagedInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListManagedInsightRulesError>> ListManagedInsightRulesAsResult(ListManagedInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListManagedInsightRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -199,6 +211,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `ListTagsForResource(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -216,6 +229,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
   - required: `ResourceArn`
 - **Query params (wire ← C#)**: `ResourceArn` ← `ResourceArn`
 - **Returns**: `ApplicationSignalsListTagsForResourceResponse`
+- **Result**: `Task<ApiResult<ApplicationSignalsListTagsForResourceResponse, ListTagsForResource1Error>> ListTagsForResource1AsResult(ListTagsForResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResource1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetApplicationSignalsResourceNotFoundException([NotNullWhen(true)] out ApplicationSignalsResourceNotFoundException? value)` [404] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -234,6 +248,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApi(ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `SyntheticsListTagsForResourceResponse`
+- **Result**: `Task<ApiResult<SyntheticsListTagsForResourceResponse, ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiError>> ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceAmazonCloudWatchAmazonCloudwatchApiApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -255,6 +270,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `PutCompositeAlarm(PutCompositeAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutCompositeAlarmError>> PutCompositeAlarmAsResult(PutCompositeAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutCompositeAlarmError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -271,6 +287,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `PutLogAlarm(PutLogAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutLogAlarmError>> PutLogAlarmAsResult(PutLogAlarmRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutLogAlarmError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -287,6 +304,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `PutManagedInsightRules(PutManagedInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutManagedInsightRulesError>> PutManagedInsightRulesAsResult(PutManagedInsightRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutManagedInsightRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -303,6 +321,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `PutMetricAlarm2(PutMetricAlarm2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutMetricAlarm2Error>> PutMetricAlarm2AsResult(PutMetricAlarm2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutMetricAlarm2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -319,6 +338,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `PutMetricData(PutMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutMetricDataError>> PutMetricDataAsResult(PutMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutMetricDataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -335,6 +355,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `SetAlarmState(SetAlarmStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SetAlarmStateError>> SetAlarmStateAsResult(SetAlarmStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetAlarmStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -351,6 +372,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `TagResource(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagResourceError>> TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -367,6 +389,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `TagResource1(TagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, TagResource1Error>> TagResource1AsResult(TagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResource1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetTooManyTagsException([NotNullWhen(true)] out TooManyTagsException? value)` [400] · `TryGetOamResourceNotFoundException([NotNullWhen(true)] out OamResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -385,6 +408,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `TagResourceAmazonCloudWatchAmazonCloudwatchApiApi(TagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError>> TagResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(TagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResourceAmazonCloudWatchAmazonCloudwatchApiApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -405,6 +429,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Auth**: `options.Sigv4`
 - **Signature**: `TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzs(TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsError>> TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsAsResult(TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResourceAmazonCloudWatchAmazonCloudwatchApiApiVariantLlulzsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApplicationSignalsServiceQuotaExceededException([NotNullWhen(true)] out ApplicationSignalsServiceQuotaExceededException? value)` [402] · `TryGetApplicationSignalsResourceNotFoundException([NotNullWhen(true)] out ApplicationSignalsResourceNotFoundException? value)` [404] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -424,6 +449,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Signature**: `UntagResource(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagResourceError>> UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -441,6 +467,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
   - required: `ResourceArn`, `TagKeys`
 - **Query params (wire ← C#)**: `tagKeys` ← `TagKeys`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError>> UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiAsResult(UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -460,6 +487,7 @@ Accessor: `client.AmazonCloudwatchApi` · Source: `src/AmazonCloudwatch/Api/Amaz
 - **Auth**: `options.Sigv4`
 - **Signature**: `UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPost(UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError>> UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostAsResult(UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResourceAmazonCloudWatchAmazonCloudwatchApiApiPostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApplicationSignalsResourceNotFoundException([NotNullWhen(true)] out ApplicationSignalsResourceNotFoundException? value)` [404] · `TryGetApplicationSignalsThrottlingException([NotNullWhen(true)] out ApplicationSignalsThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

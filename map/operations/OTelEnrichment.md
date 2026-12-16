@@ -13,6 +13,7 @@ Accessor: `client.OTelEnrichment` · Source: `src/AmazonCloudwatch/Api/OTelEnric
 - **Signature**: `GetOTelEnrichment(GetOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> GetOTelEnrichmentAsResult(GetOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -27,6 +28,7 @@ Accessor: `client.OTelEnrichment` · Source: `src/AmazonCloudwatch/Api/OTelEnric
 - **Signature**: `StartOTelEnrichment(StartOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartOTelEnrichmentError>> StartOTelEnrichmentAsResult(StartOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartOTelEnrichmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.OTelEnrichment` · Source: `src/AmazonCloudwatch/Api/OTelEnric
 - **Signature**: `StopOTelEnrichment(StopOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> StopOTelEnrichmentAsResult(StopOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -57,6 +60,7 @@ Accessor: `client.OTelEnrichment` · Source: `src/AmazonCloudwatch/Api/OTelEnric
 - **Signature**: `UpdateOTelEnrichment(UpdateOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateOTelEnrichmentError>> UpdateOTelEnrichmentAsResult(UpdateOTelEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateOTelEnrichmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
